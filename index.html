@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pass It On — Family Archive, Timeline &amp; Data</title>
+<meta name="description" content="Dorothy Holt’s family archive across ten Lancashire & Merseyside generations, a unified historical timeline of work and automation (1733–2026), and England/UK occupational data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#efe6d2;--card:#fbf6e9;--card-alt:#f4ecda;--ink:#2f2317;--ink-soft:#5b4a33;
+ --rule:#8d7452;--rule-light:#d6ccb6;--red:#9d321c;--stripe:#c2574a;--navy:#2f5c73;--green:#5f7e3e;--amber:#c88725;
+ --serif:'IM Fell English',Georgia,'Times New Roman',serif;
+ --sc:'IM Fell English SC',Georgia,serif;
+ --mono:'JetBrains Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18.5px;line-height:1.58;background-image:radial-gradient(rgba(141,116,82,.09) 1px,transparent 0);background-size:28px 28px}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#6a1d0d}
+
+/* Header */
+header.hero{
+ border-bottom:2px solid var(--rule);
+ background:linear-gradient(180deg,#f6efdd 0%,var(--paper) 100%);
+ padding:40px 24px 28px;text-align:center;
+}
+.hero-inner{max-width:960px;margin:0 auto}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+h1{font-family:var(--serif);font-size:clamp(42px,6vw,66px);font-weight:400;margin:8px 0 6px;color:var(--ink);line-height:1.05}
+.subtitle{font-style:italic;font-size:clamp(20px,2.4vw,26px);color:var(--ink-soft);margin:0 0 18px}
+.archival-note{
+ max-width:820px;margin:0 auto;text-align:left;
+ background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--stripe);
+ padding:14px 20px;font-size:16px;color:var(--ink-soft);box-shadow:0 3px 12px rgba(51,38,26,.07);
+}
+.archival-note strong{color:var(--ink)}
+
+/* Sticky Nav */
+nav.top-nav{
+ position:sticky;top:0;z-index:30;
+ background:rgba(239,230,210,.96);backdrop-filter:blur(6px);
+ border-bottom:1.5px solid var(--rule);padding:10px 16px;
+ display:flex;gap:22px;justify-content:center;flex-wrap:wrap;
+ font-family:var(--sc);font-size:17px;letter-spacing:.05em;
+}
+nav.top-nav a{color:var(--ink);text-decoration:none;padding:3px 6px;border-bottom:2px solid transparent}
+nav.top-nav a:hover{color:var(--red);border-bottom-color:var(--stripe)}
+
+main{max-width:1160px;margin:0 auto;padding:24px 20px 84px}
+section.band{margin:34px 0 68px;scroll-margin-top:66px}
+h2{font-family:var(--serif);font-size:36px;font-weight:400;color:var(--red);border-bottom:1.5px solid var(--rule);padding-bottom:8px;margin:0 0 14px}
+h3{font-size:25px;font-weight:400;margin:0 0 6px;color:var(--ink)}
+.lead{font-size:19.5px;color:var(--ink-soft);max-width:880px;margin:0 0 22px}
+
+/* Interactive Genealogical Family Tree */
+.tree-shell{
+ background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--stripe);
+ padding:20px 20px 16px;margin-bottom:32px;box-shadow:0 4px 16px rgba(51,38,26,.08);
+ overflow-x:auto;
+}
+.tree-title-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tree-title{font-family:var(--sc);font-size:18px;color:var(--red);letter-spacing:.04em}
+.tree-hint{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+.tree-svg-wrap{min-width:900px}
+.tree-node-btn{
+ cursor:pointer;transition:transform .14s ease;
+}
+.tree-node-btn:hover .node-box{stroke:var(--red);stroke-width:2}
+.tree-node-btn.is-active .node-box{fill:#fff8eb;stroke:var(--red);stroke-width:2.8}
+.tree-node-btn.is-active .node-name{fill:var(--red);font-weight:700}
+.tree-node-btn.is-active .node-ring{stroke:var(--red);stroke-width:3}
+
+/* Archival Paper Pile / Dossier Carousel */
+.pile-stage{
+ position:relative;max-width:960px;margin:0 auto;padding:12px 0 18px;
+}
+.pile-toolbar{
+ display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;
+}
+.pile-nav{display:flex;align-items:center;gap:10px}
+.pile-btn{
+ background:var(--card);border:1px solid var(--rule);color:var(--ink);
+ font-family:var(--sc);font-size:16px;padding:7px 16px;cursor:pointer;
+ box-shadow:0 2px 5px rgba(51,38,26,.08);transition:all .14s;
+}
+.pile-btn:hover{border-color:var(--red);color:var(--red);transform:translateY(-1px)}
+.pile-counter{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.pile-quick{display:flex;flex-wrap:wrap;gap:5px}
+.pile-dot{
+ border:1px solid var(--rule-light);background:var(--card-alt);color:var(--ink-soft);
+ font-family:var(--mono);font-size:11px;padding:3px 7px;cursor:pointer;transition:all .12s;
+}
+.pile-dot:hover{border-color:var(--red);color:var(--red)}
+.pile-dot.is-active{background:var(--red);border-color:var(--red);color:#fbf6e9}
+
+.paper-stack{position:relative;min-height:540px}
+.sheet-under{
+ position:absolute;inset:0;background:#f3ead5;border:1px solid #b9a787;
+ box-shadow:0 4px 14px rgba(51,38,26,.11);pointer-events:none;
+}
+.sheet-under.u1{transform:rotate(-1.5deg) translate(-7px,7px);background:#ede2ca}
+.sheet-under.u2{transform:rotate(1.1deg) translate(8px,4px);background:#f5eedc}
+.sheet-under.u3{transform:rotate(-0.6deg) translate(3px,11px);background:#e7dac0}
+
+.dossier-sheet{
+ position:relative;z-index:2;
+ background:var(--card);
+ background-image:repeating-linear-gradient(180deg,transparent 0,transparent 31px,rgba(165,186,204,.22) 31px,rgba(165,186,204,.22) 32px);
+ border:1px solid var(--rule);border-top:5px solid var(--stripe);
+ padding:30px 36px 32px;
+ box-shadow:0 10px 30px rgba(47,35,23,.16);
+ transition:opacity .18s ease,transform .18s ease;
+}
+.dossier-sheet.flipping{opacity:.35;transform:translateX(12px) rotate(.5deg)}
+.dossier-stamp-row{
+ display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+ border-bottom:1.5px solid var(--rule);padding-bottom:10px;margin-bottom:20px;
+}
+.stamp{
+ font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ color:var(--red);border:1.5px solid rgba(157,50,28,.55);padding:3px 9px;background:rgba(251,246,233,.9);
+}
+.heirloom-tag{font-family:var(--mono);font-size:12px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--rule-light);padding:3px 10px}
+.dossier-head{display:flex;gap:22px;align-items:flex-start;margin-bottom:18px}
+.dossier-portrait{
+ width:112px;height:112px;border-radius:50%;object-fit:cover;flex-shrink:0;
+ border:3px solid var(--stripe);background:#d8c4a0;box-shadow:0 4px 12px rgba(47,35,23,.18);
+}
+.dossier-name{font-size:clamp(28px,3.2vw,36px);line-height:1.12;margin:0 0 4px;color:var(--ink)}
+.dossier-years{color:var(--ink-soft);font-size:21px;font-weight:400;margin-left:6px}
+.dossier-rel{font-family:var(--sc);font-size:17px;color:var(--red);margin-bottom:8px}
+.dossier-overview{margin:0;font-size:18.5px;color:var(--ink)}
+
+.dossier-facts{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;
+ background:rgba(239,230,210,.65);border:1px solid var(--rule-light);padding:14px 18px;margin:18px 0 22px;
+}
+.fact-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.fact-val{font-size:16px;color:var(--ink);line-height:1.42}
+
+.life-list{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.life-list li{
+ display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:baseline;
+ padding-bottom:8px;border-bottom:1px dashed var(--rule-light);font-size:17.5px;
+}
+.life-yr{font-family:var(--mono);font-size:13px;color:var(--red);font-weight:500}
+
+.dorothy-note{
+ background:#f6eedb;border-left:3.5px solid var(--navy);padding:14px 18px;
+ font-style:italic;font-size:17.5px;color:var(--ink);margin:0;
+}
+.dorothy-note strong{font-style:normal;font-family:var(--sc);font-size:15px;color:var(--navy);display:block;margin-bottom:3px;letter-spacing:.04em}
+
+/* Shrinking Shelter Callout */
+.shelter-box{
+ max-width:960px;margin:28px auto 0;background:var(--card-alt);border:1px solid var(--rule-light);padding:20px 26px;
+}
+.shelter-box h3{color:var(--red);font-size:22px;margin-bottom:6px}
+.shelter-box p{margin:0 0 14px;font-size:17px;color:var(--ink-soft)}
+.span-bars{display:grid;gap:8px}
+.span-row{display:grid;grid-template-columns:185px 1fr 108px;align-items:center;gap:12px;font-size:16px}
+.span-track{height:13px;background:var(--paper);border:1px solid var(--rule-light)}
+.span-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--navy))}
+.mono{font-family:var(--mono);font-size:13.5px}
+
+/* Unified Vertical Timeline */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.filter-btn{
+ background:var(--card);border:1px solid var(--rule);color:var(--ink);
+ font-family:var(--sc);font-size:15.5px;padding:6px 14px;cursor:pointer;transition:all .12s;
+}
+.filter-btn:hover{border-color:var(--red);color:var(--red)}
+.filter-btn.is-active{background:var(--red);border-color:var(--red);color:#fbf6e9}
+.v-timeline{
+ position:relative;margin-left:18px;padding-left:28px;border-left:2.5px solid var(--rule);display:grid;gap:18px;
+}
+.tl-item{position:relative}
+.tl-item.is-hidden{display:none}
+.tl-marker{
+ position:absolute;left:-37px;top:20px;width:15px;height:15px;border-radius:50%;
+ background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--rule);
+}
+.tl-item.considered .tl-marker{background:var(--navy)}
+.tl-card{
+ background:var(--card);border:1px solid var(--rule-light);border-left:3.5px solid var(--stripe);
+ padding:16px 22px;box-shadow:0 2px 10px rgba(47,35,23,.06);
+}
+.tl-item.considered .tl-card{background:#f7f1e2;border-left-color:var(--navy)}
+.tl-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.tl-year{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--red)}
+.tl-cat{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);background:var(--paper);padding:2px 7px;border:1px solid var(--rule-light)}
+.tl-badge{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:2px}
+.b-film{background:rgba(157,50,28,.12);color:var(--red)}
+.b-cons{background:rgba(47,92,115,.13);color:var(--navy)}
+.tl-card h3{font-size:22px;margin:0 0 6px}
+.tl-summary{margin:0 0 8px;font-size:17.5px}
+.tl-caveat{margin:0 0 10px;font-size:16px;color:var(--ink-soft)}
+.tl-links{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px}
+
+/* Charts & Sources */
+.chart-card{
+ background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--navy);
+ padding:22px 24px 20px;margin-bottom:28px;box-shadow:0 4px 16px rgba(47,35,23,.08);
+}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:12px}
+.chart-head h3{font-size:24px;color:var(--ink);margin:0 0 4px}
+.chart-sub{font-size:16.5px;color:var(--ink-soft);margin:0;max-width:720px}
+.toggle-group{display:inline-flex;border:1px solid var(--rule);background:var(--paper);overflow:hidden}
+.toggle-btn{
+ border:0;background:transparent;color:var(--ink-soft);font-family:var(--mono);font-size:12px;
+ padding:7px 12px;cursor:pointer;transition:all .12s;
+}
+.toggle-btn.is-active{background:var(--navy);color:#fbf6e9}
+.chart-svg-box{position:relative;width:100%;overflow-x:auto}
+.chart-svg-box svg{display:block;width:100%;height:auto;min-width:640px}
+.chart-tooltip{
+ position:absolute;pointer-events:none;z-index:10;
+ background:rgba(47,35,23,.95);color:#fbf6e9;border:1px solid var(--rule);
+ padding:9px 12px;font-family:var(--mono);font-size:12px;line-height:1.45;
+ min-width:210px;box-shadow:0 6px 18px rgba(0,0,0,.22);display:none;
+}
+.legend-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.legend-pill{
+ display:inline-flex;align-items:center;gap:7px;padding:4px 10px;
+ background:var(--paper);border:1px solid var(--rule-light);cursor:pointer;
+ font-size:15px;color:var(--ink);transition:opacity .15s,border-color .15s;
+}
+.legend-pill.is-off{opacity:.4;text-decoration:line-through}
+.legend-swatch{width:12px;height:12px;border-radius:2px;flex-shrink:0}
+.chart-footnote{font-size:15px;color:var(--ink-soft);margin:12px 0 0;border-top:1px solid var(--rule-light);padding-top:10px}
+
+.source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:20px 0 30px}
+.source-card{
+ display:block;text-decoration:none;color:var(--ink);
+ background:var(--card);border:1px solid var(--rule-light);border-top:3px solid var(--stripe);
+ padding:16px 18px;transition:transform .14s,border-color .14s;
+}
+.source-card:hover{transform:translateY(-2px);border-color:var(--red)}
+.sc-title{font-family:var(--sc);font-size:17px;color:var(--red);margin-bottom:4px}
+.sc-stat{font-family:var(--mono);font-size:12px;color:var(--navy);margin-bottom:6px}
+.source-card p{margin:0;font-size:16px;color:var(--ink-soft)}
+
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--rule-light)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--rule-light);text-align:left;vertical-align:top}
+th{background:var(--card-alt);font-family:var(--sc);font-weight:400;font-size:16px;color:var(--ink);border-bottom:1.5px solid var(--rule)}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.about-card{background:var(--card);border:1px solid var(--rule-light);border-top:3px solid var(--rule);padding:20px 24px}
+.about-card h3{color:var(--red);font-size:22px;margin-bottom:8px}
+.about-card ul{margin:8px 0 0;padding-left:20px}
+.about-card li{margin:6px 0;font-size:17px}
+
+footer{border-top:2px solid var(--rule);padding:26px 20px 44px;text-align:center;color:var(--ink-soft);font-size:16px}
+
+@media(max-width:720px){
+ .dossier-sheet{padding:20px 18px 22px}
+ .dossier-head{flex-direction:column}
+ .life-list li{grid-template-columns:1fr;gap:2px}
+ .span-row{grid-template-columns:130px 1fr 82px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="kicker">Companion Archive · Living Atlas Film</div>
+  <h1>Pass It On</h1>
+  <p class="subtitle">Ten generations of a Lancashire &amp; Merseyside family, and the machines that learned their work</p>
+  <div class="archival-note">
+   <strong>Archive note:</strong> The twelve family members below are fictional characters assembled in Dorothy Holt’s voice to trace real British working lives; the historical machines, dates, census trends, and research studies cited across this site are real (with Dorothy’s thesis problem No. 167 and protein co-authorship invented as narrative links).
+  </div>
+ </div>
+</header>
+
+<nav class="top-nav">
+ <a href="#family">Family Archive</a>
+ <a href="#timeline">Event Timeline</a>
+ <a href="#sources">Data &amp; Sources</a>
+ <a href="#about">About</a>
+</nav>
+
+<main>
+ <!-- ==================== 1. FAMILY TREE & ARCHIVAL DOSSIERS ==================== -->
+ <section class="band" id="family">
+  <h2>The Holt–Ashworth–Webster Family (1752 – 2026)</h2>
+  <p class="lead">Collected by Dorothy Holt in late 2026 to pass on to her daughter Emmy. The surname travels down the male line (<em>Webster → Ashworth → Holt</em>), while the numbers work travels down the female line: Emmeline’s punched cards, Amelia’s tide tables, Ada’s ledgers, Dorothy’s proofs. Click anyone on the tree to open their dossier.</p>
+
+  <div class="tree-shell">
+   <div class="tree-title-row">
+    <span class="tree-title">Family Tree · Ten Generations</span>
+    <span class="tree-hint">Click any portrait · ← / → keys flip dossiers</span>
+   </div>
+   <div class="tree-svg-wrap" id="family-tree-wrap"></div>
+  </div>
+
+  <div class="pile-stage">
+   <div class="pile-toolbar">
+    <div class="pile-nav">
+     <button class="pile-btn" id="btn-prev" type="button">← Earlier</button>
+     <button class="pile-btn" id="btn-next" type="button">Later →</button>
+     <span class="pile-counter" id="pile-counter">Dossier XI of XII</span>
+    </div>
+    <div class="pile-quick" id="pile-quick"></div>
+   </div>
+
+   <div class="paper-stack">
+    <div class="sheet-under u3"></div>
+    <div class="sheet-under u1"></div>
+    <div class="sheet-under u2"></div>
+    <article class="dossier-sheet" id="dossier-sheet" aria-live="polite"></article>
+   </div>
+
+   <div class="shelter-box">
+    <h3>How long each generation’s trade held</h3>
+    <p>Across Dorothy’s notes, one pattern repeats: every time the family retrained onto a new tool, the window of shelter before the next wave arrived grew shorter.</p>
+    <div class="span-bars" aria-label="Duration of protection across generations">
+     <div class="span-row"><span>Susanna (Hand spinning)</span><div class="span-track"><div class="span-fill" style="width:100%"></div></div><span class="mono">Generations</span></div>
+     <div class="span-row"><span>Albert (Linotype)</span><div class="span-track"><div class="span-fill" style="width:76%"></div></div><span class="mono">45 years</span></div>
+     <div class="span-row"><span>Amelia (Tide tables)</span><div class="span-track"><div class="span-fill" style="width:34%"></div></div><span class="mono">~15 years</span></div>
+     <div class="span-row"><span>Ada (Ledgers)</span><div class="span-track"><div class="span-fill" style="width:27%"></div></div><span class="mono">12 years</span></div>
+     <div class="span-row"><span>Emmeline (Switchboard)</span><div class="span-track"><div class="span-fill" style="width:14%"></div></div><span class="mono">6 years</span></div>
+     <div class="span-row"><span>Dorothy (Code &amp; proofs)</span><div class="span-track"><div class="span-fill" style="width:5%"></div></div><span class="mono">Months</span></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ==================== 2. UNIFIED VERTICAL EVENT TIMELINE ==================== -->
+ <section class="band" id="timeline">
+  <h2>Historical &amp; AI Timeline (1733 – 2026)</h2>
+  <p class="lead">One unified chronology of the machines, labour movements, benchmarks, and research claims featured in <em>Pass It On</em> alongside key historical moments considered during research. A benchmark result does not mean a whole profession has vanished — each entry notes its real scope and primary sources.</p>
+  <div class="filter-bar" role="group" aria-label="Filter timeline entries">
+   <button class="filter-btn is-active" data-filter="all" type="button">All Milestones (46)</button>
+   <button class="filter-btn" data-filter="film" type="button">In the Film (33)</button>
+   <button class="filter-btn" data-filter="considered" type="button">Also Considered (13)</button>
+  </div>
+  <div class="v-timeline" id="event-timeline">
+   <article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1733</span>
+   <span class="tl-cat">Textiles</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>John Kay’s Flying Shuttle</h3>
+  <p class="tl-summary">Mechanised the throw of the shuttle across wider looms, roughly doubling a weaver’s output and creating the acute yarn famine that triggered the race to mechanise spinning.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered as an earlier opening milestone; accounts that mobs attacked Kay’s house are frequently repeated but historically contested.</p>
+  <div class="tl-links"><a href="https://www.britannica.com/biography/John-Kay" target="_blank" rel="noopener">Britannica: John Kay ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">c. 1764–1768</span>
+   <span class="tl-cat">Textiles</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Hargreaves’s Spinning Jenny</h3>
+  <p class="tl-summary">James Hargreaves’s multi-spindle frame let one cottage spinner draw eight threads where a single wheel spun one. As yarn prices dropped, Blackburn hand spinners broke into his house and smashed the machines; by 1778 around 20,000 jennies were in use across Britain.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Early jennies spun coarse weft and ran inside cottages rather than factories; hand spinning did not vanish overnight.</p>
+  <div class="tl-links"><a href="https://www.britannica.com/biography/James-Hargreaves" target="_blank" rel="noopener">Britannica: James Hargreaves ↗</a><a href="https://spartacus-educational.com/SChargreaves.htm" target="_blank" rel="noopener">Spartacus Educational ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1769–1771</span>
+   <span class="tl-cat">Factory system</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Arkwright’s Water Frame &amp; Cromford Mill</h3>
+  <p class="tl-summary">Too heavy to turn by hand, Richard Arkwright’s water frame pulled textile work out of cottage hearths and into riverside factories running on shifts.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> The water frame spun strong warp yarn; power-loom weaving moved into mills decades later.</p>
+  <div class="tl-links"><a href="https://www.sciencemuseum.org.uk/objects-and-stories/everyday-wonders/invention-water-frame" target="_blank" rel="noopener">Science Museum Group: Cromford &amp; Arkwright ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1801–1804</span>
+   <span class="tl-cat">Programmable craft</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>The Jacquard Punched-Card Loom</h3>
+  <p class="tl-summary">Joseph Marie Jacquard’s loom attachment used chains of laced punched cards to lift warp threads automatically, storing complex brocade patterns outside the weaver’s hands for the first time.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> The cards encoded thread-lifting instructions rather than pictorial stamps; human weavers still tended the loom and shuttles.</p>
+  <div class="tl-links"><a href="https://www.nms.ac.uk/discover-catalogue/the-jacquard-loom-innovation-in-textiles-and-computing" target="_blank" rel="noopener">National Museums Scotland ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1811–1816</span>
+   <span class="tl-cat">Labour resistance</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>The Luddite Machine-Breaking Risings</h3>
+  <p class="tl-summary">Skilled croppers, framework knitters, and handloom weavers across Nottinghamshire, Yorkshire, and Lancashire organised under the collective name “Ned Ludd” to resist wage cuts, shoddy work, and unapprenticed factory machinery.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Luddites were not blind technophobes: they targeted machines used to undercut guild standards and livelihoods, and faced hanging after the 1813 York trials.</p>
+  <div class="tl-links"><a href="https://www.nationalarchives.gov.uk/education/teaching-resources/why-did-the-luddites-protest/" target="_blank" rel="noopener">UK National Archives: The Luddites ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1830</span>
+   <span class="tl-cat">Agriculture</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>Captain Swing &amp; the Threshing-Machine Riots</h3>
+  <p class="tl-summary">Agricultural labourers across southern and eastern England smashed horse- and water-powered threshing drums and burned ricks after mechanised threshing wiped out crucial winter flailing wages.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered for the deep-past sequence; Captain Swing was a collective signature rather than an individual leader. Hundreds of rioters were executed or transported to Australia.</p>
+  <div class="tl-links"><a href="https://www.nationalarchives.gov.uk/education/resources/what-caused-the-swing-riots-in-the-1830s/" target="_blank" rel="noopener">UK National Archives: Swing Riots ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1834 &amp; 1836</span>
+   <span class="tl-cat">Labour resistance</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>Lowell Mill Women’s Strikes (Massachusetts)</h3>
+  <p class="tl-summary">Young women operating power looms in Lowell’s textile mills staged two major turnouts against wage cuts and boarding-house rent increases.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered for inclusion: notably, while the 1834 strike failed, the 1836 turnout won concessions from several mill corporations.</p>
+  <div class="tl-links"><a href="https://home.nps.gov/articles/000/early-strikes-in-lowell.htm" target="_blank" rel="noopener">US National Park Service: Early Strikes in Lowell ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1870s</span>
+   <span class="tl-cat">Physical labour</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>The Ballad of John Henry &amp; the Steam Rock Drill</h3>
+  <p class="tl-summary">American folk ballad of a Black steel-driving railway worker who races a steam-powered rock drill — beating it 14 feet to 9 — and dies with his hammer in his hand while the drill works on the next shift.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Historical details of the man and tunnel (often linked to Big Bend Tunnel, West Virginia) remain debated; steam drills still needed human crews.</p>
+  <div class="tl-links"><a href="https://www.loc.gov/collections/songs-of-america/articles-and-essays/articles-about-songs/john-henry/" target="_blank" rel="noopener">Library of Congress: John Henry ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1886 onward</span>
+   <span class="tl-cat">Printing</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Ottmar Mergenthaler’s Linotype Machine</h3>
+  <p class="tl-summary">Allowed one operator at a ninety-key keyboard to assemble brass matrices and cast a whole justified line of molten lead type at once, fuelling the explosion of mass daily newspapers.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Destroyed hand-setting from the type case, yet print unions secured the keyboards for compositors — preserving hot-metal jobs for nearly a century.</p>
+  <div class="tl-links"><a href="https://blogs.loc.gov/headlinesandheroes/2022/06/the-linotype-the-machine-that-revolutionized-movable-type/" target="_blank" rel="noopener">Library of Congress: The Linotype ↗</a><a href="https://collection.sciencemuseumgroup.org.uk/people/ap17945/the-linotype-company-limited" target="_blank" rel="noopener">Science Museum Group ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1890 &amp; 1911</span>
+   <span class="tl-cat">Data processing</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Hollerith Punched-Card Tabulators &amp; the 1911 UK Census</h3>
+  <p class="tl-summary">Herman Hollerith’s electromechanical tabulators processed the 1890 US Census via punched cards; the 1911 England &amp; Wales Census adopted British Tabulating Machine punched cards, launching seventy years of largely female keypunch work.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Keypunching was classed as routine clerical labour and bridged Jacquard’s cards directly to twentieth-century business computing.</p>
+  <div class="tl-links"><a href="https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html" target="_blank" rel="noopener">US Census Bureau: Hollerith Machine ↗</a><a href="https://test.visionofbritain.org.uk/census/EW1911GEN/13" target="_blank" rel="noopener">1911 England &amp; Wales Census Report ↗</a><a href="https://www.computerhistory.org/revolution/punched-cards/2/4/40" target="_blank" rel="noopener">Computer History Museum ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1891 &amp; 1930</span>
+   <span class="tl-cat">Telecommunications</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Strowger Automatic Exchange &amp; Manchester Cut-Over</h3>
+  <p class="tl-summary">Almon Strowger’s 1891 rotary switching patent enabled dial telephones without a human switchboard operator. In 1930 Ardwick, Collyhurst, and Moss Side in Manchester became the first UK exchanges outside London converted to the automatic Director system.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Conversion spanned decades rather than happening overnight — London’s last manual exchange (Enfield) closed in 1961, and private switchboards lingered into the 1980s.</p>
+  <div class="tl-links"><a href="https://en.wikipedia.org/wiki/Telephony_in_Greater_Manchester" target="_blank" rel="noopener">Telephony in Greater Manchester ↗</a><a href="https://www.communicationsmuseum.org.uk/emuseum/phoneswitching/3.php" target="_blank" rel="noopener">Communications Museum ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1913–1914</span>
+   <span class="tl-cat">Manufacturing</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Ford’s Moving Assembly Line (Highland Park &amp; Trafford Park)</h3>
+  <p class="tl-summary">Ford reorganised Model T assembly around a moving conveyor in Highland Park (1913) and opened Britain’s first moving car line at Trafford Park, Manchester (1914), later relocating to Dagenham (1931).</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Turned holistic coachbuilding and wheelwright crafts into paced single-station work while cutting car prices enough for line workers to buy models like the 1953 Ford Popular.</p>
+  <div class="tl-links"><a href="https://corporate.ford.com/articles/history/moving-assembly-line/" target="_blank" rel="noopener">Ford Corporate History ↗</a><a href="https://en.wikipedia.org/wiki/Ford_Trafford_Park_Factory" target="_blank" rel="noopener">Ford Trafford Park Factory ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1924–1963</span>
+   <span class="tl-cat">Calculation</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Liverpool Tidal Institute &amp; Brass Tide-Predicting Machines</h3>
+  <p class="tl-summary">At Bidston Observatory on the Wirral, mostly female “computers” summed tidal harmonics by hand and set brass Kelvin and Doodson–Légé (1948–49) machines that inked an entire year of tides in one shift.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Digital computers retired the brass predictors in the early 1960s, transferring the job title “computer” permanently from people to electronics.</p>
+  <div class="tl-links"><a href="https://www.noc.ac.uk/blogs/celebrating-computing-heroines-from-ada-lovelace-to-todays-tidal-modellers" target="_blank" rel="noopener">National Oceanography Centre: Computing Heroines ↗</a><a href="https://hgss.copernicus.org/articles/11/15/2020/" target="_blank" rel="noopener">Woodworth (HGSS 2020) ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1930</span>
+   <span class="tl-cat">Economics</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>Keynes’s “Economic Possibilities for Our Grandchildren”</h3>
+  <p class="tl-summary">John Maynard Keynes speculated that compounding productivity over a century could satisfy material needs with a fifteen-hour working week — turning the main problem of humanity into how to spend leisure.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered as a contrasting anchor: Keynes framed it as a conditional thought experiment, not a guaranteed outcome, and work hours fell far less than he imagined.</p>
+  <div class="tl-links"><a href="https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm" target="_blank" rel="noopener">Original 1930 Essay ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">October 1946</span>
+   <span class="tl-cat">Workplace law</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>Post Office Lifts the Marriage Bar</h3>
+  <p class="tl-summary">After seventy years requiring female telephonists and civil service clerks to resign upon marriage, the UK Post Office permanently abolished its marriage bar.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Background context for women’s twentieth-century clerical careers (such as Great-aunt Emmeline’s) where automation and gender bars intersected.</p>
+  <div class="tl-links"><a href="https://www.postalmuseum.org/?p=25025" target="_blank" rel="noopener">The Postal Museum ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">21 June 1948</span>
+   <span class="tl-cat">Electronic computing</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>The Manchester “Baby” (SSEM)</h3>
+  <p class="tl-summary">Built at the University of Manchester with over 500 thermionic valves, the Small-Scale Experimental Machine became the first electronic computer to execute a program stored in its own memory.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> “First computer” claims depend on definitions (programmability, electronics, stored program); its commercial successor was the Ferranti Mark 1 (1951).</p>
+  <div class="tl-links"><a href="https://www.manchester.ac.uk/about/news/the-moment-computing-became-real/" target="_blank" rel="noopener">University of Manchester ↗</a><a href="https://ethw.org/Milestones:Manchester_University_%22Baby%22_Computer_and_its_Derivatives,_1948-1951" target="_blank" rel="noopener">IEEE Milestone ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1971</span>
+   <span class="tl-cat">Electronic computing</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Intel 4004 Microprocessor</h3>
+  <p class="tl-summary">Packed a central processing unit onto a single commercial silicon chip, launching the miniaturisation wave that carried computing from specialist rooms to office desks and living rooms (like Britain’s 1982 ZX Spectrum).</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> One chip did not instantly create modern personal offices; software, memory, and affordable peripherals took another decade.</p>
+  <div class="tl-links"><a href="https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/" target="_blank" rel="noopener">Computer History Museum: Silicon Engine ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1979</span>
+   <span class="tl-cat">Office &amp; finance</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>VisiCalc &amp; the Electronic Spreadsheet</h3>
+  <p class="tl-summary">Dan Bricklin and Bob Frankston’s Apple II spreadsheet let a single edited figure instantaneously recalculate an entire linked ledger sheet, reshaping bookkeeping and financial analysis.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Small UK firms mostly met spreadsheets in the early-to-mid 1980s. Spreadsheets sharply reduced manual ledger clerk posts while expanding analytical accounting roles.</p>
+  <div class="tl-links"><a href="https://www.computerhistory.org/revolution/personal-computers/17/305" target="_blank" rel="noopener">Computer History Museum: VisiCalc ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">1986–1988</span>
+   <span class="tl-cat">Printing</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>The Wapping Dispute &amp; the End of Hot Metal in Britain</h3>
+  <p class="tl-summary">News International’s overnight move to computerised phototypesetting at Wapping (January 1986) ended a century of Linotype hot-metal composition across Fleet Street; the Financial Times ran its last hot-metal front page in January 1988.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Marks the abrupt end of the ninety-year union shelter that protected compositors like Albert.</p>
+  <div class="tl-links"><a href="https://en.wikipedia.org/wiki/Wapping_dispute" target="_blank" rel="noopener">Wapping Dispute Overview ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">May 1997</span>
+   <span class="tl-cat">Strategy &amp; games</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>IBM Deep Blue Defeats Garry Kasparov</h3>
+  <p class="tl-summary">IBM’s custom chess supercomputer defeated the reigning world chess champion 3½–2½ in a six-game regulation match.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Demonstrated brute-force search plus specialist evaluation on a fixed board — not general reasoning.</p>
+  <div class="tl-links"><a href="https://www.ibm.com/history/deep-blue" target="_blank" rel="noopener">IBM History: Deep Blue ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">March 2016</span>
+   <span class="tl-cat">Strategy &amp; games</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>AlphaGo vs. Lee Sedol (Move 37 &amp; Move 78)</h3>
+  <p class="tl-summary">DeepMind’s neural-network Go system beat 18-time world champion Lee Sedol 4–1 in Seoul. Game 2’s unconventional Move 37 stunned commentators; Lee won Game 4 with his celebrated “God’s touch” Move 78 before retiring in 2019.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Lee did not resign immediately after Move 37, and his 2019 retirement also cited disputes with the Korea Baduk Association.</p>
+  <div class="tl-links"><a href="https://deepmind.google/research/alphago/" target="_blank" rel="noopener">Google DeepMind: AlphaGo ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">December 2017</span>
+   <span class="tl-cat">Strategy &amp; games</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>AlphaZero Learns Chess, Shogi &amp; Go from Rules Alone</h3>
+  <p class="tl-summary">Starting with zero human game records, AlphaZero trained purely through self-play and surpassed the tested Stockfish chess engine within hours of specialised TPU training.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Required massive custom hardware and human-written game rules and training code — not four hours on a laptop.</p>
+  <div class="tl-links"><a href="https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/" target="_blank" rel="noopener">Google DeepMind: AlphaZero ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">July 2019</span>
+   <span class="tl-cat">Strategy &amp; games</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Pluribus Beats Six-Player Poker Professionals</h3>
+  <p class="tl-summary">Carnegie Mellon and Facebook AI’s system defeated leading professionals in six-player no-limit Texas hold’em — handling hidden information, multi-party dynamics, and strategic bluffing.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Experimental match play without real-money stakes; opponents’ cards remained hidden.</p>
+  <div class="tl-links"><a href="https://www.csd.cs.cmu.edu/news/carnegie-mellon-and-facebook-ai-beats-professionals-in-sixplayer-poker" target="_blank" rel="noopener">Carnegie Mellon University News ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">October 2019</span>
+   <span class="tl-cat">Strategy &amp; games</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>AlphaStar Reaches StarCraft II Grandmaster</h3>
+  <p class="tl-summary">DeepMind’s reinforcement-learning agent achieved Grandmaster ranking for all three races on the official European StarCraft II ladder, placing above 99.8% of ranked human players.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered for the games run: strong real-time strategy under fog of war, though not a clean victory over every reigning world champion.</p>
+  <div class="tl-links"><a href="https://www.nature.com/articles/s41586-019-1724-z" target="_blank" rel="noopener">Nature Paper (2019) ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">October 2020</span>
+   <span class="tl-cat">Transport</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Waymo Opens Public Fully Driverless Taxi Rides</h3>
+  <p class="tl-summary">On 8 October 2020, Waymo opened commercial driverless ride-hailing with no safety driver on board to the general public in the Phoenix metro area, later expanding to San Francisco, Los Angeles, and Austin.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Geofenced urban operating areas; does not automatically equate to full automation of all rural, freight, or extreme-weather driving.</p>
+  <div class="tl-links"><a href="https://waymo.com/blog/2020/10/waymo-is-opening-its-fully-driverless-service-in-phoenix/" target="_blank" rel="noopener">Waymo Official Blog ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">Nov 2020 &amp; Jul 2022</span>
+   <span class="tl-cat">Science</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>AlphaFold 2 &amp; 200 Million Predicted Protein Structures</h3>
+  <p class="tl-summary">After achieving breakthrough accuracy at CASP14 (2020), DeepMind and EMBL-EBI released AlphaFold DB in July 2022 covering over 200 million predicted protein structures — nearly every catalogued protein known to science.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Predictions carry varying confidence scores and focus primarily on static structures rather than full folding dynamics or complete drug discovery.</p>
+  <div class="tl-links"><a href="https://www.embl.org/news/science/alphafold-200-million/" target="_blank" rel="noopener">EMBL News: 200 Million Structures ↗</a><a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold Protein Structure Database ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">April &amp; Aug 2022</span>
+   <span class="tl-cat">Visual art</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>DALL·E 2 &amp; Midjourney-Assisted Art Wins State Fair</h3>
+  <p class="tl-summary">OpenAI’s DALL·E 2 brought photorealistic text-to-image synthesis to wide attention, and Jason Allen’s Midjourney-assisted piece “Théâtre D’opéra Spatial” won first place in the Colorado State Fair digital-art category.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered for the expression sequence: Allen reported at least 624 prompt iterations and manual editing; the US Copyright Office later refused copyright on the AI-generated portions.</p>
+  <div class="tl-links"><a href="https://openai.com/index/dall-e-2/" target="_blank" rel="noopener">OpenAI: DALL·E 2 ↗</a><a href="https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf" target="_blank" rel="noopener">US Copyright Office Review ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">November 2022</span>
+   <span class="tl-cat">Strategy &amp; language</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Meta’s CICERO Plays Human-Level Diplomacy</h3>
+  <p class="tl-summary">Combining strategic planning with natural-language dialogue, CICERO achieved more than double the average human score and top-10% placement in an anonymous online Diplomacy league.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Negotiation and alliance-building inside a structured board game, not real-world international statecraft.</p>
+  <div class="tl-links"><a href="https://ai.meta.com/research/cicero/" target="_blank" rel="noopener">Meta AI: CICERO ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">30 November 2022</span>
+   <span class="tl-cat">Language &amp; drafting</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>ChatGPT Launches Conversational Drafting to the Public</h3>
+  <p class="tl-summary">OpenAI’s conversational release made general-purpose writing, summarising, and coding assistance immediately accessible in a browser, shifting millions of knowledge workers from drafting to reviewing.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Early models remained prone to confident fabrications; rapid adoption changed daily workflows well before long-term employment outcomes could be measured.</p>
+  <div class="tl-links"><a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">OpenAI: Introducing ChatGPT ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">March 2023</span>
+   <span class="tl-cat">Law &amp; exams</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>GPT-4 Scores ~90th Percentile on a Simulated Bar Exam</h3>
+  <p class="tl-summary">OpenAI reported GPT-4 scoring approximately 298 out of 400 (top decile of test-takers) on a simulated Uniform Bar Examination.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Passing a simulated exam does not license a lawyer or guarantee reliable legal judgement in real litigation.</p>
+  <div class="tl-links"><a href="https://openai.com/index/gpt-4-research/" target="_blank" rel="noopener">OpenAI: GPT-4 Research ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">June &amp; Dec 2023</span>
+   <span class="tl-cat">Algorithms &amp; discovery</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>AlphaDev &amp; FunSearch Discover New Algorithms</h3>
+  <p class="tl-summary">AlphaDev discovered faster low-level sorting routines merged into LLVM’s C++ standard library; FunSearch paired an LLM with automated verifiers to find new cap-set constructions and bin-packing heuristics.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered for the discovery arc: both operated on tightly specified mathematical problems with human-designed evaluators.</p>
+  <div class="tl-links"><a href="https://www.nature.com/articles/s41586-023-06004-9" target="_blank" rel="noopener">Nature: AlphaDev ↗</a><a href="https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/" target="_blank" rel="noopener">Google DeepMind: FunSearch ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">January 2024</span>
+   <span class="tl-cat">Medicine &amp; care</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>AMIE Outscores Physicians in Simulated Consultations</h3>
+  <p class="tl-summary">Google Research’s diagnostic dialogue system achieved higher top-1 diagnostic accuracy (~78% vs. ~65%) and higher rated empathy/communication scores than primary-care physicians across 159 text consultations with patient actors.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Controlled text-only OSCE simulations with actors — not routine bedside clinical practice or proof of genuine felt empathy.</p>
+  <div class="tl-links"><a href="https://research.google/blog/amie-a-research-ai-system-for-diagnostic-medical-reasoning-and-conversations/" target="_blank" rel="noopener">Google Research: AMIE ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">February 2024</span>
+   <span class="tl-cat">Film &amp; video</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Sora Demonstrates Synthetic Cinematic Video</h3>
+  <p class="tl-summary">OpenAI previewed text-to-video generation producing coherent multi-shot streets, camera motion, and characters without a physical crew or set.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Trained on vast human visual media; demos still exhibited physical glitches and did not represent fully automated feature filmmaking. The street clip shown in the film is an AI-generated stand-in from the same prompt, not direct Sora output.</p>
+  <div class="tl-links"><a href="https://openai.com/index/video-generation-models-as-world-simulators/" target="_blank" rel="noopener">OpenAI: Video Generation Models ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">September 2024</span>
+   <span class="tl-cat">Hardware feedback</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>AlphaChip Deploys AI-Designed Layouts in Google TPUs</h3>
+  <p class="tl-summary">DeepMind reported reinforcement-learning floorplanning generating superhuman or comparable chip layouts faster than human specialists, deployed across successive generations of Google TPU accelerators.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered for the self-improving loop: automates one crucial physical-design stage rather than independently manufacturing entire successor chips.</p>
+  <div class="tl-links"><a href="https://deepmind.google/blog/how-alphachip-transformed-computer-chip-design/" target="_blank" rel="noopener">Google DeepMind: AlphaChip ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">November 2024</span>
+   <span class="tl-cat">Literature</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Blind Readers Prefer AI Poems Over Canonical Poets</h3>
+  <p class="tl-summary">Porter &amp; Machery (Scientific Reports) found non-expert readers could not reliably distinguish AI-generated poems from classic human poets and rated AI poems higher on rhythm, beauty, and emotional clarity.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Reflects accessibility and preference among general readers rather than expert literary criticism across all poetry.</p>
+  <div class="tl-links"><a href="https://www.nature.com/articles/s41598-024-76900-1" target="_blank" rel="noopener">Scientific Reports (2024) ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">March 2025</span>
+   <span class="tl-cat">Conversation</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Three-Party Turing Test (73% Chosen as Human)</h3>
+  <p class="tl-summary">In randomised three-party text chats (Jones &amp; Bergen, UC San Diego / PNAS), a persona-prompted GPT-4.5 was judged to be the human 73% of the time — significantly more often than the real human participant.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Specific persona prompt and five-minute text chat setting; passing an imitation game does not establish consciousness.</p>
+  <div class="tl-links"><a href="https://doi.org/10.1073/pnas.2524472123" target="_blank" rel="noopener">PNAS Journal Paper ↗</a><a href="https://arxiv.org/abs/2503.23674" target="_blank" rel="noopener">arXiv Preprint ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">May 2025</span>
+   <span class="tl-cat">Algorithms &amp; feedback</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>AlphaEvolve Optimises Algorithms &amp; AI Training Stack</h3>
+  <p class="tl-summary">DeepMind’s evolutionary coding agent improved matrix-multiplication algorithms, data-centre scheduling, and low-level kernels used inside Gemini’s own training pipeline.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered as a concrete example of compounding engineering feedback — not unbounded autonomous recursive self-improvement.</p>
+  <div class="tl-links"><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">Google DeepMind: AlphaEvolve ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">June 2025</span>
+   <span class="tl-cat">Education</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Harvard AI Physics Tutor Randomised Trial</h3>
+  <p class="tl-summary">In a controlled Harvard experiment (N = 194, Kestin et al., Scientific Reports), students learned more than twice as much — in 49 minutes versus 60 — with an instructor-designed AI tutor compared with an active-learning classroom.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Two introductory university physics lessons with a carefully engineered tutor; the authors framed it as freeing class time rather than replacing teachers.</p>
+  <div class="tl-links"><a href="https://doi.org/10.1038/s41598-025-97652-6" target="_blank" rel="noopener">Scientific Reports (2025) ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">Summer 2025</span>
+   <span class="tl-cat">Judgement</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>Wimbledon Replaces Human Line Judges &amp; Emotional-Intelligence Benchmarks</h3>
+  <p class="tl-summary">Wimbledon retired human line judges across all courts in favour of live electronic line calling; in the same year a Communications Psychology study reported six LLMs averaging 81% on emotional-intelligence assessments versus 56% in human validation norms.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered for the judgement &amp; empathy arc: chair umpires remain at Wimbledon, and scoring well on situational-judgement tests is reasoning about emotion rather than feeling it.</p>
+  <div class="tl-links"><a href="https://doi.org/10.1038/s44271-025-00258-x" target="_blank" rel="noopener">Communications Psychology (2025) ↗</a></div>
+ </div>
+</article>
+<article class="tl-item considered" data-kind="considered">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">July 2025</span>
+   <span class="tl-cat">Mathematics</span>
+   <span class="tl-badge b-cons">Considered</span>
+  </div>
+  <h3>IMO Gold-Medal Standard Achieved by Gemini Deep Think</h3>
+  <p class="tl-summary">DeepMind’s advanced reasoning model solved five of six problems at the 2025 International Mathematical Olympiad, scoring 35/42 under official coordinator grading.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Considered for the mathematics escalation: competition problems are bounded by design, unlike open multi-year research.</p>
+  <div class="tl-links"><a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener">Google DeepMind: IMO Gold Standard ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">October 2025</span>
+   <span class="tl-cat">Software engineering</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>CodeMender Automates Open-Source Security Patching</h3>
+  <p class="tl-summary">DeepMind introduced CodeMender, an autonomous code-security agent that diagnosed complex vulnerabilities and upstreamed 72 security fixes across open-source codebases up to 4.5 million lines in six months.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Company-reported metrics; human engineers reviewed and signed off every patch before submission.</p>
+  <div class="tl-links"><a href="https://deepmind.google/discover/blog/introducing-codemender-an-ai-agent-for-code-security/" target="_blank" rel="noopener">Google DeepMind: CodeMender ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">November 2025</span>
+   <span class="tl-cat">Music</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>AI Act Tops Billboard Country Digital Song Sales</h3>
+  <p class="tl-summary">Breaking Rust’s AI-generated track “Walk My Walk” reached No. 1 on Billboard’s Country Digital Song Sales sub-chart, among at least six AI or AI-assisted acts charting within months.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Topped a digital sales sub-chart rather than the overall Hot 100 or major streaming rankings.</p>
+  <div class="tl-links"><a href="https://abcnews.com/culture/story/ai-generated-country-song-topping-billboards-country-digital-127445549" target="_blank" rel="noopener">ABC News ↗</a><a href="https://mixmag.net/read/ai-generated-track-hits-number-1-us-billboard-singles-chart-news" target="_blank" rel="noopener">Mixmag ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">June 2026</span>
+   <span class="tl-cat">Law &amp; persuasion</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Contract-Law Teaching Study &amp; Short-Story Preference (2026)</h3>
+  <p class="tl-summary">Sixteen US law professors blindly preferred AI answers to student contract-law questions in roughly three of four comparisons (Salinas et al.); separately, Sears &amp; Weisberg (1,682 adult readers) found AI short stories rated more absorbing than published human stories, while a November 2026 persuasion preprint reported AI raising over 3× more donations than professional canvassers.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Professor preference measured answer quality rather than student learning; story ratings shifted whenever readers believed a piece was human-written.</p>
+  <div class="tl-links"><a href="https://law.stanford.edu/wp-content/uploads/2026/06/salinas_et_al.pdf" target="_blank" rel="noopener">Stanford Law Study (Salinas et al.) ↗</a><a href="https://www.eweek.com/news/chatgpt-short-stories-rated-higher-human-writing/" target="_blank" rel="noopener">Short-Story Study Report ↗</a><a href="https://arxiv.org/abs/2606.16475" target="_blank" rel="noopener">Persuasion Study (arXiv) ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">8 September 2026</span>
+   <span class="tl-cat">Mathematics</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Claimed Forced Navier–Stokes Blow-Up &amp; Fermat Lean Formalisation</h3>
+  <p class="tl-summary">OpenAI announced a claimed finite-time blow-up proof for smoothly forced 3D Navier–Stokes flow (~88 hours of continuous agent runs) with a Lean formalisation, alongside major AI-assisted Lean formalisations of Fermat’s Last Theorem.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Applies to smoothly forced fluid equations rather than the unforced Millennium Prize setting; independent peer review ongoing.</p>
+  <div class="tl-links"><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">OpenAI: Navier–Stokes Announcement ↗</a><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" target="_blank" rel="noopener">Anthropic: Formalizing Fermat’s Last Theorem ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">6 October 2026</span>
+   <span class="tl-cat">Mathematics</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>722 AI Mathematics Manuscripts Released in One Day</h3>
+  <p class="tl-summary">A single open repository drop released 722 AI-generated mathematical manuscripts across 372 problem families — including a claimed settlement of the weaker “quasi-Riemann hypothesis” unpacked by experts.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Not all 722 manuscripts were formally verified; totals evolve under revision and withdrawal. Dorothy’s “No. 167” thesis problem is a fictional stand-in within this real release.</p>
+  <div class="tl-links"><a href="https://openai.com/index/sharing-ai-progress-in-mathematics/" target="_blank" rel="noopener">OpenAI: Sharing AI Progress in Mathematics ↗</a><a href="https://quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019" target="_blank" rel="noopener">Quanta Magazine: Quasi-Riemann Hypothesis ↗</a><a href="https://www.ox.ac.uk/events/the-day-mathematics-changed-the-ai-crisis-alain-goriely" target="_blank" rel="noopener">Oxford Mathematics Event ↗</a></div>
+ </div>
+</article>
+<article class="tl-item in-film" data-kind="film">
+ <div class="tl-marker" aria-hidden="true"></div>
+ <div class="tl-card">
+  <div class="tl-top">
+   <span class="tl-year">20 November 2026</span>
+   <span class="tl-cat">Mathematics</span>
+   <span class="tl-badge b-film">In the film</span>
+  </div>
+  <h3>Claimed Unforced Navier–Stokes Blow-Up &amp; Lean-Checked Riemann Hypothesis</h3>
+  <p class="tl-summary">Alpöge &amp; Buckmaster posted a claimed proof of unforced 3D Navier–Stokes blow-up (~600,000 lines of Lean), and Levent Alpöge (working with Claude over six weeks) released a 14-part Lean library checked by Mathlib against the standard statement of the full Riemann Hypothesis.</p>
+  <p class="tl-caveat"><strong>Scope &amp; context:</strong> Formally checked does not yet mean humanly understood or prize-awarded: Terence Tao noted the sheer scale will take substantial time to absorb, and Clay Institute rules require publication plus two years of community acceptance.</p>
+  <div class="tl-links"><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Levent Alpöge’s Note (PDF) ↗</a><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/" target="_blank" rel="noopener">Terence Tao’s Commentary (20 Nov 2026) ↗</a><a href="https://github.com/tristanbuckmaster/navier-stokes/" target="_blank" rel="noopener">Buckmaster Navier–Stokes Repo ↗</a><a href="https://kingy.ai/blog/levent-alpoge-claude-riemann-hypothesis-proof/" target="_blank" rel="noopener">Verification Log (Kingy.ai) ↗</a></div>
+ </div>
+</article>
+  </div>
+ </section>
+
+ <!-- ==================== 3. DATA & SOURCES ==================== -->
+ <section class="band" id="sources">
+  <h2>Work-Share Data, UK Occupations &amp; Sources</h2>
+  <p class="lead">The film’s living map is an editorial illustration anchored on historical adoption records, employer surveys, and official labour statistics. Below are both the global work-share curve rendered in the film (compared with WEF projections) and the rise and fall of the called-out trades in England &amp; Wales / the UK.</p>
+
+  <!-- Chart 1: Film Work Shares vs External Benchmarks -->
+  <div class="chart-card">
+   <div class="chart-head">
+    <div>
+     <h3>1. Global Work Shares Over Time: Film Atlas vs. WEF Projections</h3>
+     <p class="chart-sub">Share of settled map territory held by <strong>Human only</strong>, <strong>Mixed (Human + Machine)</strong>, and <strong>Machine only</strong> from 1750 to late 2026, plotted beside the World Economic Forum <em>Future of Jobs</em> (2025) employer baseline and 2030 forecast.</p>
+    </div>
+   </div>
+   <div class="chart-svg-box" id="chart-shares-box">
+    <div class="chart-tooltip" id="tip-shares"></div>
+   </div>
+   <p class="chart-footnote"><strong>Note:</strong> Editorial judgment for the film's map, late 2026: [share of a trade's land machines do alone, further share done by people with machines]. The rest is still by hand. Anchored on employers' estimate of 22% machine, 30% mixed and 47% human tasks in 2025 and about a third each by 2030 (WEF Future of Jobs 2025), then pushed up where 2026 evidence moved fastest. These are not measurements. Hover across the timeline to compare exact film map percentages with WEF 2025 (47% human / 30% mixed / 22% machine) and 2030 (~33% / 33% / 34%) benchmarks.</p>
+  </div>
+
+  <!-- Chart 2: England & Wales / UK Historical Occupation Frequencies -->
+  <div class="chart-card">
+   <div class="chart-head">
+    <div>
+     <h3>2. Rise &amp; Fall of Called-Out Trades in England &amp; Wales / UK (1851 – 2025)</h3>
+     <p class="chart-sub">Historical trajectory of six trades from the film using England &amp; Wales Census benchmarks (1851–2011) and ONS Labour Force / ASHE data (2021–2025). Toggle between <strong>% of each role’s historical peak</strong> (to compare small specialist trades alongside mass sectors) and <strong>% of total workforce</strong>.</p>
+    </div>
+    <div class="toggle-group" role="group" aria-label="Occupation chart Y-axis mode">
+     <button class="toggle-btn is-active" id="uk-mode-peak" type="button">% of Role’s Peak</button>
+     <button class="toggle-btn" id="uk-mode-share" type="button">% of UK Workforce</button>
+    </div>
+   </div>
+   <div class="legend-pills" id="uk-legend"></div>
+   <div class="chart-svg-box" id="chart-uk-box">
+    <div class="chart-tooltip" id="tip-uk"></div>
+   </div>
+   <p class="chart-footnote">
+    <strong>Sources &amp; methodology:</strong> Compiled from decennial England &amp; Wales Population Censuses via <a href="https://www.economiespast.org/" target="_blank" rel="noopener">CAMPOP <em>Economies Past</em></a>, <a href="https://www.visionofbritain.org.uk/" target="_blank" rel="noopener">Vision of Britain</a>, the <a href="https://ukdataservice.ac.uk/" target="_blank" rel="noopener">UK Data Service Historical Occupational Statistics</a>, and <a href="https://www.nomisweb.co.uk/" target="_blank" rel="noopener">ONS Nomis / ASHE (SOC 2010 &amp; SOC 2020)</a>. Because census classifications shifted across 175 years (CO80 → SOC90 → SOC2010 → SOC2020), intermediate years are harmonised benchmark estimates showing each trade’s structural wave rather than unbroken administrative headcounts.
+   </p>
+  </div>
+
+  <h3 style="margin-top:34px;color:var(--red)">Primary Economic &amp; Research Anchors</h3>
+  <div class="source-grid">
+   <a class="source-card" href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/" target="_blank" rel="noopener">
+ <div class="sc-title">WEF Future of Jobs Report (2025) ↗</div>
+ <div class="sc-stat">2025: 47% human · 30% mixed · 22% machine → 2030: ~⅓ each</div>
+ <p>Global employer survey anchoring the map’s 2025 mixed/machine balance and 2030 horizon.</p>
+</a>
+<a class="source-card" href="https://www.bls.gov/emp/" target="_blank" rel="noopener">
+ <div class="sc-title">US Bureau of Labor Statistics (2025–35) ↗</div>
+ <div class="sc-stat">10-year occupation growth &amp; contraction projections</div>
+ <p>Drives late-act relative town population shifts (farming, clerical, software, science, care).</p>
+</a>
+<a class="source-card" href="https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf" target="_blank" rel="noopener">
+ <div class="sc-title">Stanford “Canaries in the Coal Mine” (Nov 2025) ↗</div>
+ <div class="sc-stat">Early-career hiring shifts in AI-exposed fields</div>
+ <p>Empirical labour-market signal for junior coding, customer support, and clerical roles.</p>
+</a>
+<a class="source-card" href="https://www.anthropic.com/research/economic-index-june-2026-report" target="_blank" rel="noopener">
+ <div class="sc-title">Anthropic Economic Index (June 2026) ↗</div>
+ <div class="sc-stat">Task-level automation vs. augmentation shares</div>
+ <p>Empirical telemetry on where AI handles tasks end-to-end versus human-in-the-loop assistance.</p>
+</a>
+<a class="source-card" href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally" target="_blank" rel="noopener">
+ <div class="sc-title">IFR World Robotics (2026) ↗</div>
+ <div class="sc-stat">5+ million operational industrial robots globally</div>
+ <p>Anchors physical automation density in manufacturing, warehousing, and assembly towns.</p>
+</a>
+<a class="source-card" href="https://github.com/openai/math" target="_blank" rel="noopener">
+ <div class="sc-title">2026 AI Mathematics Releases ↗</div>
+ <div class="sc-stat">722 manuscripts (Oct) · Lean formalisations (Sep–Nov)</div>
+ <p>Primary repositories for the October release and Fermat / Navier–Stokes / Riemann Lean claims.</p>
+</a>
+  </div>
+
+  <h3 style="margin-top:34px;color:var(--red)">Closing Study: Physically Scaled A4 Proof Piles</h3>
+  <p class="lead" style="margin-bottom:14px">In the final study scene, every printed paper stack ringing Dorothy’s desk is scaled to physical A4 thickness (0.1 mm per sheet; Lean libraries counted at 50 lines per page, checked November 2026).</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Body of Work</th><th>Physical Scale Used</th><th>Source &amp; Verification Status</th></tr></thead>
+    <tbody><tr><td><strong>Sphere packing, 24 dimensions</strong></td><td class="mono">about 500,000 lines</td><td><a href="https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/" target="_blank" rel="noopener">Hales on Tao's blog</a>. Later pruned to about 200,000.</td></tr>
+<tr><td><strong>Fermat's Last Theorem</strong></td><td class="mono">13 million lines</td><td><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" target="_blank" rel="noopener">Anthropic</a>.</td></tr>
+<tr><td><strong>Navier–Stokes blow-up, forced (September)</strong></td><td class="mono">about 690,000 lines</td><td>Estimated from .lean bytes and a 60-file sample of <a href="https://github.com/openai/NavierStokesAndEuler" target="_blank" rel="noopener">OpenAI's repository</a>. The <a href="https://arxiv.org/abs/2610.08144" target="_blank" rel="noopener">fidelity of the formalisation is disputed</a>.</td></tr>
+<tr><td><strong>Navier–Stokes blow-up, unforced (November)</strong></td><td class="mono">about 600,000 lines</td><td><a href="https://github.com/tristanbuckmaster/navier-stokes/" target="_blank" rel="noopener">Alpöge and Buckmaster's repository</a>. Claimed: the numerical certificate is not public, a late patch was not rebuilt, and <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/" target="_blank" rel="noopener">Tao</a> says a professionally written proof is still needed.</td></tr>
+<tr><td><strong>Poincaré Conjecture</strong></td><td class="mono">about 3.2 million lines</td><td>Same estimate on <a href="https://github.com/frenzymath/PoincareConjecture" target="_blank" rel="noopener">the repository</a>.</td></tr>
+<tr><td><strong>October release, with the Exponential Time Hypothesis</strong></td><td class="mono">14 million+ lines</td><td>Lower bound from a truncated listing of `lean/OAI` in <a href="https://github.com/openai/math" target="_blank" rel="noopener">openai/math</a>. The library is shared, so ETH cannot be sized alone. ETH remains a claim under expert review.</td></tr>
+<tr><td><strong>Riemann Hypothesis</strong></td><td class="mono">250,000+ pages</td><td><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Alpöge's remark</a>: his unpublished exposition, not a Lean printout.</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+
+ <!-- ==================== 4. ABOUT ==================== -->
+ <section class="band" id="about">
+  <h2>About &amp; How It Was Made</h2>
+  <p class="lead"><em>Pass It On</em> is an independent living-atlas music film exploring human craft, identity, and technological change across two and a half centuries. Because the project is about AI and creative work, every tool and pipeline stage is documented openly below.</p>
+  <div class="about-grid">
+   <div class="about-card">
+    <h3>Atlas &amp; Workforce Simulation</h3>
+    <p>A custom TypeScript / Bun simulation (<code>tools/build-world.ts</code>) builds the fictional continent directly from 101 historical and modern occupations:</p>
+    <ul>
+     <li><strong>Capacity-constrained map growth:</strong> Each settlement claims territory proportional to its peak workforce share, grouped into six realms and twenty-two related-job provinces.</li>
+     <li><strong>256-person fixed cast:</strong> Every worker on the map migrates along terrain-following roads as trades rise and contract, stepping off land before deep floodwater arrives.</li>
+     <li><strong>Audio-locked pacing:</strong> Beat grids and word-level lyric timings drive worker strokes, dancing robot sharks, and camera framing.</li>
+    </ul>
+   </div>
+   <div class="about-card">
+    <h3>Rendering, Shaders &amp; Dioramas</h3>
+    <p>The entire 6:10 film is rendered in real time at 1920×1080 / 24 fps inside <strong>Godot 4.7 (Forward+)</strong> and muxed with <strong>FFmpeg</strong>:</p>
+    <ul>
+     <li><strong>Custom parchment &amp; flood shader:</strong> Procedural relief, 3-tier cartographic borders, encroaching puddles with foam rims, diagonal danger hatching on deep water, and day-to-night lighting.</li>
+     <li><strong>Physical 3D index cards:</strong> Live procedural dioramas (including a depth-sorted 3D axisymmetric Navier–Stokes vortex, steam drill race, and live 722-paper release) tossed onto the map with Simplex-noise burn-away shaders.</li>
+     <li><strong>Closing 3D study:</strong> Camera lifts off the flat map onto Dorothy’s monitor surrounded by 102 physically scaled A4 proof piles and family heirlooms.</li>
+    </ul>
+   </div>
+   <div class="about-card">
+    <h3>AI &amp; Open-Source Transparency</h3>
+    <p>Tools and assets combined to produce the song, visuals, and archive:</p>
+    <ul>
+     <li><strong>Music &amp; vocals:</strong> Generated with <strong>Suno</strong> from original lyrics, narrative structure, and arrangement prompts.</li>
+     <li><strong>Code &amp; animation engineering:</strong> Built collaboratively with AI coding assistants (<strong>Claude</strong> and <strong>Gemini / Antigravity</strong>) in GDScript, GLSL, and TypeScript.</li>
+     <li><strong>Static imagery &amp; 3D props:</strong> AI-generated family portraits, compass rose, and static diorama backdrops (keeping all foreground action live-animated); CC0 desk props from <strong>Poly Haven</strong>.</li>
+     <li><strong>Fictional elements:</strong> All twelve family members, Dorothy’s thesis problem (No. 167), and her haemoglobin α co-authorship are fictional devices woven around real history.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ Pass It On · Companion Archive · Built with Bun, Godot 4.7 &amp; public historical datasets
+</footer>
+
+<script>
+const DOSSIERS = [{"id":"ellen","dossierNum":"I","gen":"Generation I","name":"Susanna Webster","shortName":"Susanna","relation":"6× great-grandmother","years":"1752 – 1819","birthplace":"Oswaldtwistle, near Blackburn, Lancashire","workplaces":"Cottage hearth putting-out trade (Blackburn parish); later rough woollen & fustian outwork","jobTitles":"Hand cotton spinner (great wheel & distaff); cottage smallholding wife","education":"No formal schooling; taught spinning at six by her mother; could read passages of the Gospels through local Methodist class meetings","namesake":"Susanna Wesley, mother of the Methodist movement","heirloom":"Lead-weighted wooden spindle whorl, still kept in the cedar box","overview":"The earliest relative I can trace cleanly in the Blackburn parish registers. Susanna grew up in a stone weaver’s cottage where every daughter learned to draw cotton weft on a single-spindle wheel almost as soon as she could reach the rim. Putting-out merchants rode up from Blackburn once a fortnight with raw cotton and collected the spun cops.","moments":[{"year":"1758","text":"Starts carding and spinning weft alongside her mother and two older sisters to supply local fustian weavers."},{"year":"1768","text":"Aged sixteen, watches the first eight-spindle spinning jennies arrive in Oswaldtwistle and Stanhill cottages; piece rates for single-wheel yarn drop sharply within two winters."},{"year":"1774","text":"Marries John Webster, a Blackburn chapman’s carter and sometime weaver; keeps a single wheel running by candlelight while raising four surviving children."},{"year":"1780","text":"Gives birth to our ancestor Thomas in a harsh Lancashire winter; begins teaching her children to wind bobbins and dress warp before they turn seven."},{"year":"1795–1819","text":"As water-powered spinning mills pull cotton yarn out of cottages altogether, shifts to coarse stocking-mending and dairy work until her death at sixty-seven."}],"dorothyNote":"I found her burial entry in the St James’s parish register on a rainy afternoon in Preston. Notice the surname: “Webster” originally meant a woman weaver. By Susanna’s birth the name passed through the men, while the spindle stayed in the women’s hands."},{"id":"thomas","dossierNum":"II","gen":"Generation II","name":"Thomas Webster","shortName":"Thomas","relation":"5× great-grandfather","years":"1780 – 1846","birthplace":"Blackburn, Lancashire (later Westhoughton & Bolton)","workplaces":"Upper-room cottage loomshop; putting-out weaver for Blackburn & Horrockses Preston merchants; later Bolton handloom cellar","jobTitles":"Master handloom weaver (calico, dimity & figured muslin); later jobbing loom-mender","education":"Apprenticed informally at home from age nine; attended a Blackburn Sunday school and learned to read pattern drafts and keep a rough tally book","namesake":"A Webster family name carried from his grandfather","heirloom":"Boxwood weaver’s shuttle, rubbed glassy smooth along both cheeks","overview":"Thomas lived through the peak and the collapse of the Lancashire handloom weaver’s golden age. As a young man in the 1790s he could earn a guinea a week weaving fine figured muslins in a sunlit attic loomshop, keeping his own hours and setting Saint Monday aside when work was plentiful. Within twenty years steam power looms and punched-card figure harnesses broke that independence completely.","moments":[{"year":"1796","text":"Sets up his own two-loom garret in Blackburn weaving fine cambric and figured cloth on draw-loom harnesses."},{"year":"1804–1808","text":"News reaches Lancashire of Joseph Marie Jacquard’s punched-card pattern attachment in Lyon — storing a draw-boy’s and master weaver’s memory in laced pasteboard cards. His son Horatio is born in 1808."},{"year":"April 1812","text":"Family tradition holds that Thomas marched with distressed weavers around Westhoughton during the Lancashire machine-breaking disturbances, though his name never appears on the Lancaster Castle assize rolls."},{"year":"1824–1838","text":"Piece rates collapse from over twenty shillings a week to less than six as steam weaving sheds multiply along the Irwell and Croal. Moves his loom into a damp Bolton cellar to keep the warp threads from snapping."},{"year":"1846","text":"Dies of winter bronchitis aged sixty-six, still refusing to enter the steam shed himself even though his son has worked inside one since childhood."}],"dorothyNote":"Gran swore the boxwood shuttle in our tin was Thomas’s. Whether it was or his brother’s, holding it makes one thing obvious: a handloom weaver was not an unskilled labourer. The wood itself remembers twenty thousand throws a week."},{"id":"john","dossierNum":"III","gen":"Generation III","name":"Horatio Webster","shortName":"Horatio","relation":"4× great-grandfather","years":"1808 – 1874","birthplace":"Bolton, Lancashire","workplaces":"Bury Irwell-bank water spinning mill; later Ashworth’s & Bolton steam weaving sheds (Great Moor Street)","jobTitles":"Piecer (childhood), power-loom tenter, then overlooker’s assistant & steam-shed weaver","education":"Half-time factory schooling after the 1833 Factory Act was too late for him; learned basic arithmetic in an adult evening class at the Bolton Mechanics’ Institute in his thirties","namesake":"Admiral Horatio Nelson, three years after Trafalgar","heirloom":"Brass pocket-watch key used to check the shed clock before the factory hooter","overview":"Horatio was the first of us to work by the factory bell instead of daylight. Sent into a water-powered mill near Bury at nine to tie broken threads under moving mules, he spent nearly fifty-five years surrounded by belt drives, damp cotton lint, and the roar of iron looms — watching waterwheels give way to coal-fired beam engines.","moments":[{"year":"1817","text":"Begins work aged nine as a scavenger and piecer in a river-driven cotton mill on the Irwell, walking three miles in clogs before six each morning."},{"year":"1829","text":"Moves to Bolton’s expanding steam-powered weaving sheds, tending two — and later four — Lancashire power looms at once."},{"year":"1835","text":"Marries Mary Ann Entwistle, a card-room hand, and welcomes their son Robert in a two-up two-down terrace off Deansgate."},{"year":"1847","text":"Welcomes the Ten Hours Act, which finally cuts the mill day from twelve hours and lets him attend evening lectures at the Mechanics’ Institute."},{"year":"1862–1865","text":"Endures the Lancashire Cotton Famine on half-time relief work when the American Civil War cuts off raw cotton shipments to Liverpool."}],"dorothyNote":"In the 1851 census Horatio is listed simply as “Cotton Power Loom Weaver, aged 43”. One line of copperplate ink for half a century of breathing size and fluff."},{"id":"william","dossierNum":"IV","gen":"Generation IV","name":"Robert Webster","shortName":"Robert","relation":"3× great-grandfather","years":"1835 – 1897","birthplace":"Bolton, Lancashire (worked across the Pennines & North West)","workplaces":"Lancashire & Yorkshire Railway contractors; Pennine tunnel & viaduct cuttings (Woodhead, Standedge & Settle–Carlisle works); later Salford goods yard","jobTitles":"Railway navvy, rock-drill striker & jumper-man, later permanent-way platelayer","education":"Bolton ragged & parish school until age eleven; taught himself mensuration and rough stonework pricing on contract sites","namesake":"Robert Owen, the New Lanark mill reformer admired by Bolton co-operators","heirloom":"Forged iron wedge and chalk tally pencil from his platelayer’s waistcoat","overview":"Robert refused the cotton shed his father had spent his lungs in. Broad-shouldered and restless, he signed on with railway contractors cutting embankments and Pennine tunnels by hand — swinging a fourteen-pound sledge onto a steel jumper bit held by a mate. In the 1870s he saw compressed-air and steam rock drills arrive at tunnel headings and knew the American ballad of John Henry by heart.","moments":[{"year":"1852","text":"Leaves Bolton at seventeen to join a Lancashire & Yorkshire Railway navvy gang widening embankments between Bury and Rochdale."},{"year":"1860","text":"Marries Ellen Kay in Bolton; returns home between contract camps whenever winter freezes the upland cuttings."},{"year":"1862","text":"Son George is born during the bleakest winter of the Cotton Famine; Robert’s railway wages keep the household off the parish relief boards."},{"year":"1870–1875","text":"Works tunnel headings on the Settle–Carlisle line, where steam-driven rock drills begin boring blast holes faster than hand-striking teams can swing."},{"year":"1878–1895","text":"Takes a steadier post as a permanent-way platelayer near Salford after a crushed wrist ends his heavy sledging days; dies aged sixty-two."}],"dorothyNote":"The earliest photograph in the family tin is a faded carte-de-visite of Robert standing stiffly beside a chair in his Sunday serge suit, hands huge and scarred against his knees. Even in a studio portrait he looks ready to shift a ton of gritstone."},{"id":"james","dossierNum":"V","gen":"Generation V","name":"George Webster","shortName":"George","relation":"Great-great-grandfather","years":"1862 – 1931","birthplace":"Bolton, Lancashire (later Salford & Hulme, Manchester)","workplaces":"Bolton fine-spinning mill (half-timer); later Ordsall Lane cotton warehouse & Salford engineering works","jobTitles":"Half-time doffer, cotton-mule minder, later warehouse packer & timekeeper","education":"Half-time mill school (mornings in class, afternoons in the spinning room) under the 1870 Education Act; keen reader of the Manchester Guardian and Co-op pamphlets","namesake":"George Stephenson, chosen by his railway-navvy father","heirloom":"Union membership card & brass rule from his Salford warehouse desk","overview":"Born in the middle of the Lancashire Cotton Famine, George knew both how cruel mill booms and slumps could be and how fast heavy muscle work was shrinking. When his own son Albert showed quick eyes and tidy handwriting at board school, George walked him across the Irwell to a Manchester printing house rather than letting him set foot inside a spinning room.","moments":[{"year":"1872","text":"Starts as a ten-year-old half-timer in a Bolton fine-spinning mill, spending alternate shifts between the classroom slate and the mule carriage."},{"year":"1884","text":"Moves to Salford for steadier work as a cotton warehouse packer and tally clerk, leaving the heat of the spinning floors behind."},{"year":"1888","text":"Marries Sarah Alice Marsden, a Salford tailoress; settles in a brick terrace off Regent Road."},{"year":"1890","text":"Son Albert is born. George begins putting aside sixpence a week so the boy can complete a proper seven-year craft apprenticeship."},{"year":"1904","text":"Uses a chapel contact to secure Albert an apprenticeship in a Manchester newspaper composing room — the family’s first step out of textiles and navvying."}],"dorothyNote":"George is the hinge in the whole tree. He never appeared on any dramatic frontier of invention, yet his single stubborn decision in 1904 — “no son of mine goes down the mill” — bent the next century of our lives toward print, offices, and numbers."},{"id":"albert","dossierNum":"VI","gen":"Generation VI","name":"Albert Webster","shortName":"Albert","relation":"Great-grandfather","years":"1890 – 1966","birthplace":"Salford, Lancashire (lived in Rusholme, Manchester)","workplaces":"Cross Street & Withy Grove newspaper composing rooms, Manchester (provincial daily & evening press)","jobTitles":"Apprentice hand compositor (1904–1910); Typographical Association Linotype operator (1910–1955)","education":"Salford Board School until 14; seven-year printer’s apprenticeship (1904–1911) + evening classes at Manchester Municipal School of Technology (Sackville Street)","namesake":"Prince Albert","heirloom":"Nickel-plated brass composing stick, stamped with his initials “A.W.”","overview":"Great-grandad Albert learned the oldest trick in printing — picking individual lead letters upside-down and back-to-front out of an upper and lower case — just as the trade transformed. When his Manchester paper installed banks of Mergenthaler Linotype machines, the Typographical Association insisted that trained compositors retrain on the ninety-key boards. The hand craft vanished, yet the union held the job for the rest of his working life.","moments":[{"year":"1904","text":"Apprenticed at fourteen in a Manchester newspaper composing room, learning spacing, justification, and reading lead backwards at speed."},{"year":"1909","text":"Marries Annie Hargreaves (b. 1891), a cotton weaver who leaves the shed upon marriage. Together they raise Keir (1910), Emmeline (1912), and much later Amelia (1928)."},{"year":"1910","text":"Retrains onto the new Linotype hot-metal keyboard: tapping brass matrices down magazines so molten type metal casts a whole justified line (“a line o’ type”) in seconds."},{"year":"1910–1955","text":"Spends forty-five years on the night and late-evening stone in Manchester, setting news through two world wars, the General Strike, and the golden age of cheap daily papers."},{"year":"1955–1966","text":"Retires with a silver pocket watch and a full chapel testimonial. Dies in 1966 — twenty years before Britain’s national newspapers finally retired hot metal after Wapping (1986–88)."}],"dorothyNote":"Albert is the last person in our family whose retrained job protected him for an entire forty-five-year career. Gran kept his brass composing stick on her mantelpiece until she died; she said he still smelled faintly of printer’s ink and oil of wintergreen on Sunday mornings."},{"id":"harold","dossierNum":"VII","gen":"Generation VII","name":"Keir Webster","shortName":"Keir","relation":"Great-uncle (Albert’s son)","years":"1910 – 1985","birthplace":"Rusholme, Manchester (later Dagenham, Essex)","workplaces":"W. H. Braddock, Wheelwright & Coachbuilder (Salford, 1924–1929); Ford Motor Company Trafford Park (1929–1931); Ford Dagenham Assembly Plant, Essex (1931–1975)","jobTitles":"Apprentice wheelwright & coachbuilder; moving-line chassis fitter & assembly operative","education":"Rusholme elementary school until 14; five-year Salford wheelwright’s apprenticeship","namesake":"Keir Hardie, founder of the Labour Party, chosen by his union-compositor father","heirloom":"Beechwood spokeshave with a hand-honed Sheffield steel blade","overview":"My great-uncle Keir trained in a trade older than Rome — shaping oak hubs, ash spokes, and steamed felloes so a Salford carter’s dray ran true over cobbles. By the time he finished his apprenticeship in 1929, motor lorries were driving horse drays off Manchester’s streets. He walked into Ford’s Trafford Park plant — home to Britain’s first moving car assembly line — and spent the next forty-six years bolting parts at a pace set from the far end of the shop.","moments":[{"year":"1924–1929","text":"Serves five years as a wheelwright’s apprentice in Salford, building entire spoked cartwheels by hand and knowing every local carter by name."},{"year":"1929","text":"With horse-drawn orders drying up, takes a job on Ford’s moving assembly line at Trafford Park, Manchester — swapping whole-wheel craft for one repeated station."},{"year":"October 1931","text":"Transfers south with hundreds of Lancashire Ford families when car production moves to the giant new riverside works at Dagenham, Essex."},{"year":"1939–1945","text":"Remains in a reserved occupation at Dagenham building military trucks and Bren-gun carriers through the Blitz."},{"year":"1954","text":"Buys a brand-new black Ford Popular 103E (Britain’s cheapest car at £275 basic, built on his own Dagenham floor) — the first motor car anyone in the Webster family ever owned."}],"dorothyNote":"That photograph of Keir grinning beside his gleaming 1954 Ford Popular still stops me cold. The line took away his craft and his name on the work, and handed him back a family car his wheelwright master could never have afforded. Both halves of that bargain were true at once."},{"id":"edith","dossierNum":"VIII","gen":"Generation VII","name":"Emmeline Webster","shortName":"Emmeline","relation":"Great-aunt (Albert’s daughter)","years":"1912 – 1998","birthplace":"Rusholme, Manchester","workplaces":"General Post Office (GPO) Manchester telephone exchanges (Central & Ardwick, 1928–1934); Refuge Assurance Company, Oxford Street, Manchester (Punched-Card Tabulating Department, 1934–1972)","jobTitles":"GPO Telephonist; Hollerith Keypunch Operator, Verifier, and later Tabulating Room Supervisor","education":"Manchester Central High School for Girls until 16 (passed the Civil Service & Post Office entrance examination)","namesake":"Emmeline Pankhurst, born at the height of the Manchester suffrage campaign","heirloom":"Bakelite-and-brass GPO breastplate telephonist’s headset","overview":"Great-aunt Emmeline was the first woman in the family to work with electrical and data machinery — and the first to see a modern office job automated out from under her within a few years of starting. At sixteen she joined the Manchester telephone exchange, connecting calls by cord and knowing regular subscribers by voice alone. When Manchester’s exchanges converted to automatic Strowger dialling in the early 1930s, she moved across town into an insurance office’s punched-card hall, keying policy figures onto eighty-column cards for forty years.","moments":[{"year":"1928","text":"Passes the Post Office exam at sixteen and trains as a Manchester telephonist, memorising local exchange codes and regular callers’ voices."},{"year":"1930–1934","text":"Manchester becomes the first city outside London to cut over to the automatic Director dialling system (Ardwick, Collyhurst, Moss Side). Her manual switchboard closes and she is made surplus at twenty-two."},{"year":"1934","text":"Hired into the punched-card tabulating department of a Manchester insurance office on Oxford Street, keying policy numbers and premiums on British Tabulating Machine (Hollerith) punches."},{"year":"1946–1972","text":"Never marries — the Post Office marriage bar had required women to resign on marriage until 1946, and insurance rooms kept similar customs. Rises to senior supervisor overseeing thirty female keypunch operators."},{"year":"1972–1998","text":"Retires just as magnetic tape and mainframe terminals begin emptying the card-punch rooms; remains fiercely independent in Didsbury until eighty-six."}],"dorothyNote":"I remember visiting Auntie Emmeline in Didsbury when I was ten. Her hands still hovered over a teacup as if finding the home row of a keypunch. Nobody called her work “computing”, yet she was feeding structured data into sorting machines twenty years before Manchester’s first electronic computer."},{"id":"peggy","dossierNum":"IX","gen":"Generation VII","name":"Margaret “Amelia” Ashworth (née Webster)","shortName":"Amelia “Gran”","relation":"Maternal grandmother","years":"1928 – 2019","birthplace":"Rusholme, Manchester (lived in Birkenhead & Oxton, Wirral)","workplaces":"Liverpool Tidal Institute, Bidston Observatory, Wirral (1946–1963); Birkenhead & Wirral Secondary Schools (1965–1988)","jobTitles":"Junior Clerk; Human “Computer” (Harmonic Tidal Analysis & Machine Setter); Qualified Mathematics Teacher","education":"Manchester grammar school (School Certificate, Distinction in Mathematics, 1944); Emergency/Mature Teacher Training College, Liverpool (1963–1965)","namesake":"Amelia Earhart, who crossed the Atlantic by air the June Gran was born","heirloom":"Linen-bound Admiralty Tide Tables & harmonic slide-sheet from Bidston Observatory","overview":"Gran was Albert’s youngest child — born sixteen years after Emmeline — and the person who first taught me to love numbers at her kitchen table. At eighteen she crossed the Mersey to join the Liverpool Tidal Institute atop Bidston Hill as a “computer”: one of the largely female team who summed harmonic components of sun, moon, and harbour geometry by hand to predict tides around the world. She watched the great brass Doodson–Légé tide-predicting machine draw a whole year of tides in a shift, and then watched digital electronic computers retire the brass gears too.","moments":[{"year":"1946","text":"Joins the Liverpool Tidal Institute at Bidston Observatory aged eighteen as a human “computer”, checking harmonic tide tables line by line with mechanical desk calculators."},{"year":"1948–1949","text":"The forty-two-component brass Doodson–Légé tide-predicting machine arrives at Bidston; Amelia learns to set its brass pulleys and gears so a full port-year unrolls onto paper by dusk."},{"year":"1953","text":"Marries Frank Ashworth (1926–2008), a Birkenhead marine draughtsman at Cammell Laird; unusually for the era, stays on at Bidston after marriage and after Ada’s birth in 1955."},{"year":"1961–1963","text":"Electronic digital computers (descended from the Manchester Baby built thirty-five miles away in 1948) take over global tide prediction; the brass machines are pensioned off."},{"year":"1965–1988","text":"Retrains at Liverpool as a secondary mathematics teacher and teaches on the Wirral for twenty-three years. In the late 1980s she buys me my first geometry set and teaches me primes on the back of envelopes."}],"dorothyNote":"Gran used to laugh when people said “computers” were new. “I was one before they had screens,” she’d say. She lived long enough to hold Emmy on her knee at ninety, and to watch her own job title belong entirely to silicon."},{"id":"susan","dossierNum":"X","gen":"Generation VIII","name":"Ada Holt (née Ashworth)","shortName":"Ada “Mum”","relation":"Mother","years":"b. 1955","birthplace":"Birkenhead, Merseyside","workplaces":"Mersey Timber & Builders’ Merchants, Birkenhead (1971–1986); Cheshire Building Society, Heswall & Birkenhead branches (1986–2015)","jobTitles":"Junior Ledger Clerk, Senior Bookkeeper; Building Society Branch Administrator & Accounts Officer","education":"Birkenhead Girls’ Secondary School (O-Levels in Maths, English & Bookkeeping, 1971); RSA Stage III Bookkeeping & Accounts (evening college)","namesake":"Ada Lovelace — Gran read B. V. Bowden’s “Faster than Thought” (1953) while expecting her","heirloom":"Cloth-bound double-entry ledger book and red-and-blue checking pencil","overview":"Mum left school at sixteen in 1971 and went straight into the accounts office of a busy Birkenhead builders’ merchant, keeping purchase and sales ledgers in fountain ink and balancing every page to the halfpenny. In 1983 the firm bought a single beige microcomputer with a spreadsheet package — Britain’s local heir to VisiCalc — and within three years an accounts office of five clerks had shrunk to two.","moments":[{"year":"1971","text":"Starts as a junior bookkeeper at a Birkenhead builders’ merchant, mastering double-entry ledgers, VAT returns, and monthly trial balances by hand."},{"year":"1978","text":"Marries David Holt, a Merseyside electrical engineer; they settle in Bebington, where I am born in 1982."},{"year":"1983","text":"Her employer installs a desktop microcomputer with electronic spreadsheet software. Changing one price cell instantaneously recalculates an entire month’s ledger sheet."},{"year":"1986","text":"Her standalone ledger post is cut in a restructuring. She pivots into retail financial administration at a local building-society branch, balancing customer mortgages and accounts."},{"year":"2015–present","text":"Retires after twenty-nine years with the building society; aged seventy-one in 2026, still checks every receipt in her head faster than the till."}],"dorothyNote":"Mum never resented the spreadsheet — she hated rubbing out columns when a supplier changed an invoice. What shook her was how quickly “they’ll always want a clerk” became “they don’t want so many”. She made sure I went to university."},{"id":"anna","dossierNum":"XI","gen":"Generation IX","name":"Dorothy Holt","shortName":"Dorothy","relation":"Compiler of this archive","years":"b. 1982","birthplace":"Bebington, Wirral, Merseyside (lives in South Manchester)","workplaces":"University of Manchester (PhD researcher, 2003–2007); Structural Biology Computing Group, Manchester / Diamond Light Source collaboration (2007–2013); Senior Software Engineer in UK industry (2013–present)","jobTitles":"Doctoral Researcher in Number Theory; Research Software Engineer (Crystallography); Senior Software Engineer & Code Reviewer","education":"Wirral Grammar School for Girls; BSc Mathematics (First Class, 2000–2003); PhD in Analytic Number Theory (2003–2007)","namesake":"Dorothy Hodgkin, who solved the three-dimensional structures of penicillin, vitamin B12, and insulin","heirloom":"Well-worn work laptop & bound PhD thesis (Chapter 4 left open)","overview":"I started putting these notes together in November 2026 so Emmy has a record of how nine generations of our family made a living — and how quickly the ground moved in my own lifetime. I grew up watching Deep Blue beat Kasparov at fifteen, trained as a number theorist, spent six years writing fitting code for protein crystallographers, and moved into software engineering thinking that debugging complex systems and proving theorems were safe ground.","moments":[{"year":"May 1997","text":"Aged fifteen, watches IBM’s Deep Blue beat Garry Kasparov on the evening news and argues with Gran over whether chess was really “thinking”."},{"year":"2000–2007","text":"Reads Mathematics and completes a PhD in number theory. Leaves one stubborn problem from Chapter 4 — Bounded-Step Walks on Gaussian Primes — open when funding ends."},{"year":"2007–2013","text":"Works as a research software engineer writing X-ray crystallography fitting code for a structural-biology lab. Solving a single protein structure took years; earns a co-author credit on a haemoglobin α paper."},{"year":"Spring 2016","text":"Daughter Emmy is born the same March that AlphaGo plays Move 37 against Lee Sedol. Moves into commercial software engineering, priding herself on tracing subtle faults line by line."},{"year":"2020–2025","text":"Watches AlphaFold predict 200 million protein structures, then watches AI coding agents draft pull requests and security patches while her own job shifts from author to reviewer."},{"year":"Oct–Nov 2026","text":"On 6 October, finds her old thesis problem listed as manuscript No. 167 inside a single 722-paper AI mathematics release. Six weeks later, a Lean-checked Riemann Hypothesis proof arrives — verified by machine, not yet understood by people."}],"dorothyNote":"Every ancestor in this folder had a warning bell, and each generation’s shelter lasted shorter than the last: centuries for Susanna’s wheel, forty-five years for Albert’s Linotype, fifteen for Gran’s tides, twelve for Mum’s ledgers, and then months for my code. I’m writing all of this down for Emmy — not because I know what trade comes next, but so she remembers who we were before the machines learned our work."},{"id":"ivy","dossierNum":"XII","gen":"Generation X","name":"Emmy Holt","shortName":"Emmy","relation":"Daughter (Dorothy’s child)","years":"b. 2016","birthplace":"Manchester","workplaces":"Primary school, South Manchester","jobTitles":"Schoolgirl, paper-snowflake engineer, relentless asker of “why?”","education":"Local primary school (Year 6 in 2026), supplemented — mostly by her own curiosity — with voice and screen AI tutors","namesake":"Emmy Noether, whose theorem linked symmetry to conservation laws","heirloom":"Hand-folded six-pointed paper snowflake pressed inside Dorothy’s notebook (and a first phone)","overview":"Born in the spring of 2016, Emmy has never known a world before neural networks. At seven she folded paper six ways at the kitchen table to see why snowflakes have six points — the afternoon I realised how easily work can drown out the moment right beside you. At ten she rides home in a driverless car, learns faster from an AI tutor than from me, picks AI-written stories, and sends her friends songs no human band recorded.","moments":[{"year":"March 2016","text":"Born in Manchester the week AlphaGo plays Lee Sedol in Seoul; Gran holds her in Oxton and pronounces her “definitely a mathematician”."},{"year":"2023","text":"Aged seven, folds copy paper six ways at the kitchen table while Dorothy is buried in code, cuts once, and asks why the snowflake always comes out six-sided."},{"year":"2024–2025","text":"Starts using an interactive AI tutor for science and maths questions — patient, unhurried, and clearer than a tired parent at seven in the evening."},{"year":"2026","text":"Aged ten. Takes a driverless ride home through the Manchester rain, reads an AI-written short story to the very end, and shares an AI-charted song with her best friend."}],"dorothyNote":"Emmy — if you read this folder when you’re older, remember that Susanna’s spindle, Albert’s stick, Gran’s tide table, and my laptop were only ever tools. Being capable, being paid, and being worthy of love are three different things. Don’t ever let a machine confuse them."}];
+const FILM_SHARES = [{"year":1750,"label":"1750","human":100,"mixed":0,"machine":0},{"year":1780,"label":"1780","human":100,"mixed":0,"machine":0},{"year":1804,"label":"1804","human":99.7,"mixed":0.3,"machine":0},{"year":1820,"label":"1820","human":96.7,"mixed":2.7,"machine":0.6},{"year":1850,"label":"1850","human":94.9,"mixed":3.8,"machine":1.3},{"year":1875,"label":"1875","human":83.4,"mixed":14.8,"machine":1.8},{"year":1890,"label":"1890","human":77.2,"mixed":19.7,"machine":3.1},{"year":1915,"label":"1915","human":73.5,"mixed":22.6,"machine":3.9},{"year":1935,"label":"1935","human":70.1,"mixed":24.7,"machine":5.2},{"year":1955,"label":"1955","human":67.7,"mixed":26.6,"machine":5.8},{"year":1975,"label":"1975","human":56.8,"mixed":37,"machine":6.3},{"year":1995,"label":"1995","human":38.7,"mixed":50.4,"machine":10.9},{"year":2010,"label":"2010","human":37.4,"mixed":50.8,"machine":11.8},{"year":2018,"label":"2018","human":36.4,"mixed":51.5,"machine":12.1},{"year":2022,"label":"2022","human":35.6,"mixed":51.9,"machine":12.4},{"year":2024,"label":"2024","human":35.6,"mixed":49.5,"machine":14.9},{"year":2025,"label":"2025","human":35.6,"mixed":48.9,"machine":15.5},{"year":2026.2,"label":"Early 2026","human":31.2,"mixed":50,"machine":18.8},{"year":2026.9,"label":"Late 2026","human":23.4,"mixed":42.1,"machine":34.5}];
+const UK_YEARS = [1851,1871,1891,1911,1931,1951,1971,1981,1991,2001,2011,2021,2025];
+const UK_ROLES = [{"key":"farming","name":"Farm & Agricultural Workers","color":"#5f7e3e","note":"England & Wales Census agricultural labourers, farmers & farm servants → ONS skilled agricultural trades.","k":[1800,1520,1280,1200,1080,960,620,480,390,340,300,285,270],"pct":[20.9,14.3,9.9,7.4,5.7,4.7,2.7,2,1.5,1.3,1.1,0.9,0.8]},{"key":"textiles","name":"Textile Spinners & Weavers","color":"#b46528","note":"Cotton, wool, worsted & silk spinners and weavers (peak c. 1911 in Lancashire & Yorkshire) → ONS textile process operatives.","k":[860,980,1110,1220,1050,700,410,260,165,95,45,34,30],"pct":[10,9.2,8.6,7.5,5.6,3.4,1.8,1.1,0.65,0.35,0.16,0.11,0.09]},{"key":"typesetters","name":"Compositors & Typesetters","color":"#9d321c","note":"Hand compositors, Linotype & Monotype operators (1951 Census ~34.6k compositors + machine setters) → post-Wapping phototypesetting collapse.","k":[18,28,38,44,48,52,42,34,15,8,4,2,1.5],"pct":[0.21,0.26,0.29,0.27,0.25,0.26,0.18,0.14,0.06,0.03,0.014,0.006,0.005]},{"key":"switchboard","name":"Telephone Switchboard Operators","color":"#7c4e8a","note":"GPO public exchange & corporate PBX cord-switchboard operators; surged from 1900s to mid-century peak before Strowger & STD automation.","k":[0,0,3,18,46,86,68,44,22,11,5,3,2.5],"pct":[0,0,0.02,0.11,0.24,0.42,0.3,0.18,0.09,0.04,0.018,0.01,0.008]},{"key":"bookkeepers","name":"Bookkeepers & Ledger Clerks","color":"#2f6c88","note":"Manual double-entry bookkeepers & accounts clerks (peaked c. 1981 pre-spreadsheet), reshaping into software-assisted accounts & payroll clerks.","k":[32,68,118,165,290,480,660,720,610,510,455,435,420],"pct":[0.37,0.64,0.91,1.01,1.53,2.36,2.87,3.03,2.42,1.9,1.6,1.41,1.29]},{"key":"programmers","name":"Programmers & Software Developers","color":"#1b8a7a","note":"Systems analysts & computer programmers (1971–1981 Census) → ONS SOC 2136/2134 Programmers & Software Development Professionals (~466k–490k by 2021–24).","k":[0,0,0,0,0,0.5,22,58,140,245,320,466,485],"pct":[0,0,0,0,0,0.002,0.1,0.24,0.56,0.91,1.13,1.51,1.49]}];
+
+// =========================================================================
+// 1. INTERACTIVE FAMILY TREE + ARCHIVAL PAPER-PILE DOSSIERS (Dorothy default)
+// =========================================================================
+let activeIdx = DOSSIERS.findIndex(d => d.id === 'anna'); // Start with Dorothy selected
+if (activeIdx < 0) activeIdx = 0;
+
+// Coordinates for a crisp 10-generation SVG family tree (viewBox 0 0 980 285)
+const TREE_LAYOUT = [
+ // Row 1: Deep past (Generations I–V)
+ { id:'ellen',   x: 78,  y: 52,  label:'Susanna',   yr:'1752' },
+ { id:'thomas',  x: 242, y: 52,  label:'Thomas',    yr:'1780' },
+ { id:'john',    x: 406, y: 52,  label:'Horatio',   yr:'1808' },
+ { id:'william', x: 570, y: 52,  label:'Robert',    yr:'1835' },
+ { id:'james',   x: 734, y: 52,  label:'George',    yr:'1862' },
+ { id:'albert',  x: 896, y: 52,  label:'Albert',    yr:'1890' },
+ // Row 2: Albert's 3 children (Generation VII) — right to left flowing into the modern line
+ { id:'harold',  x: 896, y: 156, label:'Keir',      yr:'1910' },
+ { id:'edith',   x: 726, y: 156, label:'Emmeline',  yr:'1912' },
+ { id:'peggy',   x: 546, y: 156, label:'Amelia',    yr:'1928' },
+ // Row 3: Maternal numbers line (Generations VIII–X)
+ { id:'susan',   x: 374, y: 240, label:'Ada',       yr:'1955' },
+ { id:'anna',    x: 204, y: 240, label:'Dorothy',   yr:'1982' },
+ { id:'ivy',     x: 68,  y: 240, label:'Emmy',      yr:'2016' }
+];
+
+function renderTree() {
+ const wrap = document.getElementById('family-tree-wrap');
+ const activeId = DOSSIERS[activeIdx].id;
+ const byId = Object.fromEntries(TREE_LAYOUT.map(n => [n.id, n]));
+ const edges = [
+  ['ellen','thomas'], ['thomas','john'], ['john','william'], ['william','james'], ['james','albert'],
+  ['albert','harold'], ['albert','edith'], ['albert','peggy'],
+  ['peggy','susan'], ['susan','anna'], ['anna','ivy']
+ ];
+
+ let paths = '';
+ // Clean orthogonal/curved family connectors
+ for (const [a, b] of edges) {
+  const p = byId[a], q = byId[b];
+  if (p.y === q.y) {
+   paths += '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="#8d7452" stroke-width="2"/>';
+  } else if (a === 'albert') {
+   const midY = 104;
+   paths += '<path d="M '+p.x+' '+(p.y+28)+' L '+p.x+' '+midY+' L '+q.x+' '+midY+' L '+q.x+' '+(q.y-28)+'" fill="none" stroke="#8d7452" stroke-width="2"/>';
+  } else {
+   const midY = 200;
+   paths += '<path d="M '+p.x+' '+(p.y+28)+' L '+p.x+' '+midY+' L '+q.x+' '+midY+' L '+q.x+' '+(q.y-28)+'" fill="none" stroke="#8d7452" stroke-width="2"/>';
+  }
+ }
+
+ // Surname era annotations
+ const labels =
+  '<text x="485" y="16" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#7c684c" letter-spacing="1.2">WEBSTER LINE (LANCASHIRE · 1752–1966)</text>' +
+  '<text x="726" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#7c684c">ALBERT &amp; ANNIE’S THREE CHILDREN</text>' +
+  '<text x="242" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#2f5c73">ASHWORTH → HOLT LINE (MERSEYSIDE &amp; MANCHESTER)</text>';
+
+ let defs = '<defs>';
+ let nodes = '';
+ TREE_LAYOUT.forEach(n => {
+  const isAct = n.id === activeId;
+  const clipId = 'clip-' + n.id;
+  defs += '<clipPath id="'+clipId+'"><circle cx="'+(n.x-32)+'" cy="'+n.y+'" r="18"/></clipPath>';
+  nodes += '<g class="tree-node-btn '+(isAct?'is-active':'')+'" data-id="'+n.id+'" tabindex="0" role="button" aria-label="View dossier for '+n.label+'">' +
+   '<rect class="node-box" x="'+(n.x-58)+'" y="'+(n.y-26)+'" width="122" height="52" rx="6" fill="#f5eedc" stroke="#c7b89c" stroke-width="1.3"/>' +
+   '<image href="portraits/'+n.id+'.webp" x="'+(n.x-50)+'" y="'+(n.y-18)+'" width="36" height="36" clip-path="url(#'+clipId+')" preserveAspectRatio="xMidYMid slice"/>' +
+   '<circle class="node-ring" cx="'+(n.x-32)+'" cy="'+n.y+'" r="18" fill="none" stroke="#c2574a" stroke-width="1.6"/>' +
+   '<text class="node-name" x="'+(n.x-8)+'" y="'+(n.y-2)+'" font-family="IM Fell English,Georgia,serif" font-size="15.5" fill="#2f2317">'+n.label+'</text>' +
+   '<text x="'+(n.x-8)+'" y="'+(n.y+15)+'" font-family="JetBrains Mono,monospace" font-size="11" fill="#6b583e">b. '+n.yr+'</text>' +
+   '</g>';
+ });
+ defs += '</defs>';
+
+ wrap.innerHTML = '<svg viewBox="0 0 980 286" width="100%" height="auto" role="img" aria-label="Interactive ten-generation family tree">' + defs + labels + paths + nodes + '</svg>';
+ wrap.querySelectorAll('.tree-node-btn').forEach(el => {
+  const pick = () => {
+   const idx = DOSSIERS.findIndex(d => d.id === el.getAttribute('data-id'));
+   if (idx >= 0) selectDossier(idx, true);
+  };
+  el.addEventListener('click', pick);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+ });
+}
+
+function renderDossier(animate) {
+ const d = DOSSIERS[activeIdx];
+ const sheet = document.getElementById('dossier-sheet');
+ const fill = () => {
+  sheet.innerHTML =
+   '<div class="dossier-stamp-row">' +
+    '<span class="stamp">Dossier '+d.dossierNum+' of XII · '+d.gen+'</span>' +
+    '<span class="heirloom-tag">Kept heirloom: '+d.heirloom+'</span>' +
+   '</div>' +
+   '<div class="dossier-head">' +
+    '<img class="dossier-portrait" src="portraits/'+d.id+'.webp" alt="'+d.name+'">' +
+    '<div>' +
+     '<div class="dossier-rel">'+d.relation+'</div>' +
+     '<h3 class="dossier-name">'+d.name+' <span class="dossier-years">('+d.years+')</span></h3>' +
+     '<p class="dossier-overview">'+d.overview+'</p>' +
+    '</div>' +
+   '</div>' +
+   '<div class="dossier-facts">' +
+    '<div><div class="fact-label">Birthplace &amp; Home</div><div class="fact-val">'+d.birthplace+'</div></div>' +
+    '<div><div class="fact-label">Workplaces</div><div class="fact-val">'+d.workplaces+'</div></div>' +
+    '<div><div class="fact-label">Job Titles</div><div class="fact-val">'+d.jobTitles+'</div></div>' +
+    '<div><div class="fact-label">Education &amp; Training</div><div class="fact-val">'+d.education+'</div></div>' +
+    '<div><div class="fact-label">Named After</div><div class="fact-val">'+d.namesake+'</div></div>' +
+   '</div>' +
+   '<ul class="life-list">' +
+    d.moments.map(m => '<li><span class="life-yr">'+m.year+'</span><span>'+m.text+'</span></li>').join('') +
+   '</ul>' +
+   '<blockquote class="dorothy-note"><strong>Dorothy’s research note</strong>'+d.dorothyNote+'</blockquote>';
+ };
+
+ if (animate) {
+  sheet.classList.add('flipping');
+  setTimeout(() => { fill(); sheet.classList.remove('flipping'); }, 120);
+ } else {
+  fill();
+ }
+ document.getElementById('pile-counter').textContent = 'Dossier ' + d.dossierNum + ' of XII · ' + d.shortName;
+ document.getElementById('pile-quick').innerHTML = DOSSIERS.map((item, i) =>
+  '<button type="button" class="pile-dot '+(i===activeIdx?'is-active':'')+'" data-i="'+i+'" title="'+item.name+'">'+item.shortName.split(' ')[0]+'</button>'
+ ).join('');
+ document.querySelectorAll('#pile-quick .pile-dot').forEach(b => {
+  b.addEventListener('click', () => selectDossier(Number(b.getAttribute('data-i')), true));
+ });
+ renderTree();
+}
+
+function selectDossier(idx, animate) {
+ activeIdx = (idx + DOSSIERS.length) % DOSSIERS.length;
+ renderDossier(animate);
+}
+
+document.getElementById('btn-prev').addEventListener('click', () => selectDossier(activeIdx - 1, true));
+document.getElementById('btn-next').addEventListener('click', () => selectDossier(activeIdx + 1, true));
+document.addEventListener('keydown', e => {
+ if (document.activeElement && ['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+ if (e.key === 'ArrowLeft') selectDossier(activeIdx - 1, true);
+ if (e.key === 'ArrowRight') selectDossier(activeIdx + 1, true);
+});
+renderDossier(false);
+
+// =========================================================================
+// 2. UNIFIED TIMELINE FILTERING
+// =========================================================================
+document.querySelectorAll('.filter-btn').forEach(btn => {
+ btn.addEventListener('click', () => {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
+  btn.classList.add('is-active');
+  const mode = btn.getAttribute('data-filter');
+  document.querySelectorAll('#event-timeline .tl-item').forEach(el => {
+   const kind = el.getAttribute('data-kind');
+   el.classList.toggle('is-hidden', mode !== 'all' && kind !== mode);
+  });
+ });
+});
+
+// =========================================================================
+// 3. CHART 1: FILM WORK SHARES OVER TIME + WEF 2025/2030 BENCHMARKS
+// =========================================================================
+function renderSharesChart() {
+ const box = document.getElementById('chart-shares-box');
+ const tip = document.getElementById('tip-shares');
+ const W = 940, H = 340, ML = 54, MR = 158, MT = 24, MB = 48;
+ const PW = W - ML - MR, PH = H - MT - MB;
+
+ // Piecewise visual X axis so both 1750-1990 AND 1990-2030 are clearly legible
+ const xMap = yr => {
+  if (yr <= 1980) return ML + ((yr - 1750) / 230) * (PW * 0.44);
+  if (yr <= 2020) return ML + PW * 0.44 + ((yr - 1980) / 40) * (PW * 0.24);
+  return ML + PW * 0.68 + ((yr - 2020) / 10) * (PW * 0.32);
+ };
+ const yMap = pct => MT + PH * (1 - pct / 100);
+
+ // Stacked areas: bottom = Machine, middle = Mixed, top = Human
+ const ptsM = FILM_SHARES.map(d => [xMap(d.year), yMap(d.machine)]);
+ const ptsMM = FILM_SHARES.map(d => [xMap(d.year), yMap(d.machine + d.mixed)]);
+ const ptsTop = FILM_SHARES.map(d => [xMap(d.year), yMap(100)]);
+
+ const areaPath = (topPts, botPts) => {
+  const a = topPts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const b = botPts.slice().reverse().map(p => 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  return a + ' ' + b + ' Z';
+ };
+ const basePts = FILM_SHARES.map(d => [xMap(d.year), yMap(0)]);
+
+ let grid = '';
+ [0, 25, 50, 75, 100].forEach(p => {
+  const y = yMap(p);
+  grid += '<line x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'" stroke="#d6ccb6" stroke-dasharray="'+(p?'3 3':'')+'"/>';
+  grid += '<text x="'+(ML-8)+'" y="'+(y+4)+'" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" fill="#5b4a33">'+p+'%</text>';
+ });
+ [1750, 1850, 1915, 1980, 2000, 2020, 2025, 2030].forEach(yr => {
+  const x = xMap(yr);
+  grid += '<line x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'" stroke="#e2d8c3" stroke-width="1"/>';
+  grid += '<text x="'+x+'" y="'+(H-MB+18)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#5b4a33">'+yr+'</text>';
+ });
+
+ // WEF 2025 & 2030 Benchmark markers (Machine & Machine+Mixed boundaries)
+ const wef25x = xMap(2025), wef30x = xMap(2030);
+ const wefMarks =
+  '<line x1="'+wef25x+'" y1="'+MT+'" x2="'+wef25x+'" y2="'+(H-MB)+'" stroke="#2f2317" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+  '<line x1="'+wef30x+'" y1="'+MT+'" x2="'+wef30x+'" y2="'+(H-MB)+'" stroke="#2f5c73" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+  // Dotted projection from late-2026 film end to WEF 2030 (~34% machine, ~67% machine+mixed)
+  '<line x1="'+xMap(2026.9)+'" y1="'+yMap(FILM_SHARES[FILM_SHARES.length-1].machine)+'" x2="'+wef30x+'" y2="'+yMap(34)+'" stroke="#9d321c" stroke-width="2" stroke-dasharray="5 4"/>' +
+  '<line x1="'+xMap(2026.9)+'" y1="'+yMap(FILM_SHARES[FILM_SHARES.length-1].machine + FILM_SHARES[FILM_SHARES.length-1].mixed)+'" x2="'+wef30x+'" y2="'+yMap(67)+'" stroke="#b8781a" stroke-width="2" stroke-dasharray="5 4"/>' +
+  '<circle cx="'+wef25x+'" cy="'+yMap(22)+'" r="5" fill="#fff" stroke="#9d321c" stroke-width="2.2"/>' +
+  '<circle cx="'+wef25x+'" cy="'+yMap(52)+'" r="5" fill="#fff" stroke="#b8781a" stroke-width="2.2"/>' +
+  '<circle cx="'+wef30x+'" cy="'+yMap(34)+'" r="5.5" fill="#2f5c73" stroke="#fff" stroke-width="1.8"/>' +
+  '<circle cx="'+wef30x+'" cy="'+yMap(67)+'" r="5.5" fill="#2f5c73" stroke="#fff" stroke-width="1.8"/>' +
+  '<text x="'+(wef30x+10)+'" y="'+(yMap(83))+'" font-family="JetBrains Mono,monospace" font-size="11" fill="#46632a">HUMAN ~33%</text>' +
+  '<text x="'+(wef30x+10)+'" y="'+(yMap(50))+'" font-family="JetBrains Mono,monospace" font-size="11" fill="#8f5c10">MIXED ~33%</text>' +
+  '<text x="'+(wef30x+10)+'" y="'+(yMap(16))+'" font-family="JetBrains Mono,monospace" font-size="11" fill="#8c2714">MACHINE ~34%</text>' +
+  '<text x="'+(wef30x+10)+'" y="'+(MT+12)+'" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2f5c73">WEF 2030 FORECAST</text>';
+
+ const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+ svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+ svg.innerHTML =
+  '<rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'" fill="#f8f2e4" stroke="#b9a88c"/>' +
+  '<path d="'+areaPath(ptsTop, ptsMM)+'" fill="rgba(104,142,68,.38)"/>' +
+  '<path d="'+areaPath(ptsMM, ptsM)+'" fill="rgba(216,154,48,.42)"/>' +
+  '<path d="'+areaPath(ptsM, basePts)+'" fill="rgba(168,54,34,.45)"/>' +
+  grid +
+  '<path d="'+ptsMM.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="#a66c12" stroke-width="2.2"/>' +
+  '<path d="'+ptsM.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="#9d321c" stroke-width="2.4"/>' +
+  wefMarks +
+  '<text x="'+(ML+14)+'" y="'+(MT+26)+'" font-family="IM Fell English SC,serif" font-size="15" fill="#3a5422">Human Only</text>' +
+  '<text x="'+(xMap(2005))+'" y="'+(yMap(38))+'" text-anchor="middle" font-family="IM Fell English SC,serif" font-size="15" fill="#7a4c0b">Mixed (Human + Machine)</text>' +
+  '<text x="'+(xMap(2023.5))+'" y="'+(yMap(11))+'" text-anchor="middle" font-family="IM Fell English SC,serif" font-size="14" fill="#6e1d0e">Machine Only</text>' +
+  '<text x="'+(ML+PW*0.5)+'" y="'+(H-8)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#7c684c">Non-linear historical axis (expanded post-1980 &amp; post-2020 to show acceleration)</text>' +
+  '<line id="sh-cursor" x1="0" y1="'+MT+'" x2="0" y2="'+(H-MB)+'" stroke="#2f2317" stroke-width="1" opacity="0"/>' +
+  '<rect id="sh-hit" x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'" fill="transparent" style="cursor:crosshair"/>';
+
+ box.prepend(svg);
+ const cursor = svg.querySelector('#sh-cursor');
+ const hit = svg.querySelector('#sh-hit');
+ hit.addEventListener('mousemove', e => {
+  const r = svg.getBoundingClientRect();
+  const sx = ((e.clientX - r.left) / r.width) * W;
+  let best = FILM_SHARES[0], bd = Infinity;
+  for (const d of FILM_SHARES) {
+   const dist = Math.abs(xMap(d.year) - sx);
+   if (dist < bd) { bd = dist; best = d; }
+  }
+  const cx = xMap(best.year);
+  cursor.setAttribute('x1', cx); cursor.setAttribute('x2', cx); cursor.setAttribute('opacity', '0.7');
+  tip.style.display = 'block';
+  tip.innerHTML = '<strong>'+best.label+' (Film Atlas)</strong><br>' +
+   '<span style="color:#8cd46c">■</span> Human: '+best.human.toFixed(1)+'%<br>' +
+   '<span style="color:#f0bc5e">■</span> Mixed: '+best.mixed.toFixed(1)+'%<br>' +
+   '<span style="color:#eb735e">■</span> Machine: '+best.machine.toFixed(1)+'%' +
+   (best.year === 2025 ? '<br><hr style="border:0;border-top:1px solid #6b583e;margin:4px 0">WEF 2025: 47% / 30% / 22%' : '');
+  const leftPx = Math.min(box.clientWidth - 230, Math.max(12, (cx / W) * r.width + 14));
+  tip.style.left = leftPx + 'px';
+  tip.style.top = '16px';
+ });
+ hit.addEventListener('mouseleave', () => { cursor.setAttribute('opacity', '0'); tip.style.display = 'none'; });
+}
+renderSharesChart();
+
+// =========================================================================
+// 4. CHART 2: ENGLAND & WALES / UK CALLED-OUT OCCUPATIONS (TOGGLE PEAK vs %)
+// =========================================================================
+let ukMode = 'peak'; // 'peak' (% of each role's peak) or 'share' (% of UK workforce)
+const ukEnabled = Object.fromEntries(UK_ROLES.map(r => [r.key, true]));
+
+function renderUkLegend() {
+ const leg = document.getElementById('uk-legend');
+ leg.innerHTML = UK_ROLES.map(r =>
+  '<button type="button" class="legend-pill '+(ukEnabled[r.key]?'':'is-off')+'" data-key="'+r.key+'">' +
+   '<span class="legend-swatch" style="background:'+r.color+'"></span>' +
+   '<span>'+r.name+'</span>' +
+  '</button>'
+ ).join('');
+ leg.querySelectorAll('.legend-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+   const k = btn.getAttribute('data-key');
+   ukEnabled[k] = !ukEnabled[k];
+   renderUkLegend();
+   renderUkChart();
+  });
+ });
+}
+
+function renderUkChart() {
+ const box = document.getElementById('chart-uk-box');
+ const tip = document.getElementById('tip-uk');
+ const oldSvg = box.querySelector('svg');
+ if (oldSvg) oldSvg.remove();
+
+ const W = 940, H = 370, ML = 58, MR = 26, MT = 24, MB = 46;
+ const PW = W - ML - MR, PH = H - MT - MB;
+ const xMap = yr => ML + ((yr - 1851) / (2025 - 1851)) * PW;
+
+ const activeRoles = UK_ROLES.filter(r => ukEnabled[r.key]);
+ let maxY = ukMode === 'peak' ? 100 : Math.max(4, ...activeRoles.flatMap(r => r.pct));
+ if (ukMode === 'share') maxY = Math.ceil(maxY / 5) * 5;
+ const yMap = v => MT + PH * (1 - v / maxY);
+
+ let grid = '';
+ const ticks = ukMode === 'peak' ? [0, 25, 50, 75, 100] : [0, maxY * 0.25, maxY * 0.5, maxY * 0.75, maxY];
+ ticks.forEach(v => {
+  const y = yMap(v);
+  grid += '<line x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'" stroke="#d6ccb6" stroke-dasharray="'+(v?'3 3':'')+'"/>';
+  grid += '<text x="'+(ML-8)+'" y="'+(y+4)+'" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" fill="#5b4a33">'+(ukMode==='peak'?Math.round(v)+'%':v.toFixed(v<10&&v%1?1:0)+'%')+'</text>';
+ });
+ [1851, 1871, 1891, 1911, 1931, 1951, 1971, 1991, 2011, 2025].forEach(yr => {
+  const x = xMap(yr);
+  grid += '<line x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'" stroke="#e6dcc8" stroke-width="1"/>';
+  grid += '<text x="'+x+'" y="'+(H-MB+18)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#5b4a33">'+yr+'</text>';
+ });
+
+ // Key historical wave callout lines
+ const markers = [
+  { yr: 1930, txt: 'Auto exchanges' },
+  { yr: 1983, txt: 'PC spreadsheets' },
+  { yr: 1986, txt: 'Wapping' }
+ ];
+ let markHtml = '';
+ markers.forEach((m, i) => {
+  const x = xMap(m.yr);
+  markHtml += '<line x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'" stroke="#8d7452" stroke-width="1" stroke-dasharray="3 4" opacity="0.65"/>';
+  markHtml += '<text x="'+(x+3)+'" y="'+(MT+13+i*12)+'" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#7c684c">'+m.txt+'</text>';
+ });
+
+ let seriesHtml = '';
+ activeRoles.forEach(r => {
+  const peakK = Math.max(...r.k);
+  const pts = UK_YEARS.map((yr, i) => {
+   const val = ukMode === 'peak' ? (r.k[i] / peakK) * 100 : r.pct[i];
+   return [xMap(yr), yMap(val)];
+  });
+  // Smooth monotone-ish polyline
+  const dStr = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  seriesHtml += '<path d="'+dStr+'" fill="none" stroke="'+r.color+'" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.forEach((p, i) => {
+   if (r.k[i] > 0) seriesHtml += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.2" fill="'+r.color+'" stroke="#fbf6e9" stroke-width="1"/>';
+  });
+ });
+
+ const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+ svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+ svg.innerHTML =
+  '<rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'" fill="#f8f2e4" stroke="#b9a88c"/>' +
+  grid + markHtml + seriesHtml +
+  '<text x="'+(ML+PW*0.5)+'" y="'+(H-7)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#7c684c">' +
+   (ukMode==='peak' ? 'Relative index: 100% = each occupation’s own England &amp; Wales / UK historical peak (hover for headcount &amp; workforce %)' : 'Share of total occupied England &amp; Wales / UK workforce (%) — click pills above to isolate smaller specialist trades') +
+  '</text>' +
+  '<line id="uk-cursor" x1="0" y1="'+MT+'" x2="0" y2="'+(H-MB)+'" stroke="#2f2317" stroke-width="1" opacity="0"/>' +
+  '<rect id="uk-hit" x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'" fill="transparent" style="cursor:crosshair"/>';
+
+ box.prepend(svg);
+ const cursor = svg.querySelector('#uk-cursor');
+ const hit = svg.querySelector('#uk-hit');
+ hit.addEventListener('mousemove', e => {
+  const r = svg.getBoundingClientRect();
+  const sx = ((e.clientX - r.left) / r.width) * W;
+  let bi = 0, bd = Infinity;
+  UK_YEARS.forEach((yr, i) => {
+   const dist = Math.abs(xMap(yr) - sx);
+   if (dist < bd) { bd = dist; bi = i; }
+  });
+  const cx = xMap(UK_YEARS[bi]);
+  cursor.setAttribute('x1', cx); cursor.setAttribute('x2', cx); cursor.setAttribute('opacity', '0.7');
+  tip.style.display = 'block';
+  const rows = activeRoles.map(role => {
+   const pk = Math.round((role.k[bi] / Math.max(...role.k)) * 100);
+   const kStr = role.k[bi] >= 1000 ? (role.k[bi]/1000).toFixed(2)+'M' : role.k[bi] < 1 ? '<1k' : Math.round(role.k[bi])+'k';
+   return '<span style="color:'+role.color+'">●</span> '+role.name.split(' ')[0]+': <strong>'+kStr+'</strong> ('+role.pct[bi]+'% · '+pk+'% pk)';
+  }).join('<br>');
+  tip.innerHTML = '<strong>England &amp; Wales / UK · '+UK_YEARS[bi]+'</strong><br>' + rows;
+  const leftPx = Math.min(box.clientWidth - 280, Math.max(12, (cx / W) * r.width + 14));
+  tip.style.left = leftPx + 'px';
+  tip.style.top = '14px';
+ });
+ hit.addEventListener('mouseleave', () => { cursor.setAttribute('opacity', '0'); tip.style.display = 'none'; });
+}
+
+document.getElementById('uk-mode-peak').addEventListener('click', () => {
+ ukMode = 'peak';
+ document.getElementById('uk-mode-peak').classList.add('is-active');
+ document.getElementById('uk-mode-share').classList.remove('is-active');
+ renderUkChart();
+});
+document.getElementById('uk-mode-share').addEventListener('click', () => {
+ ukMode = 'share';
+ document.getElementById('uk-mode-share').classList.add('is-active');
+ document.getElementById('uk-mode-peak').classList.remove('is-active');
+ renderUkChart();
+});
+renderUkLegend();
+renderUkChart();
+</script>
+</body>
+</html>
